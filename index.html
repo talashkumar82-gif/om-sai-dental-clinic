@@ -220,6 +220,18 @@
       opacity: 0.9;
     }
 
+    .map-link {
+      display: inline-block;
+      margin-top: 6px;
+      color: #ffffff;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    .map-link:hover {
+      color: #7ff5f5;
+    }
+
     /* COMMON SECTION */
     section {
       scroll-margin-top: 90px;
@@ -307,9 +319,7 @@
       margin-bottom: 8px;
     }
 
-    /* =========================
-       APPOINTMENT POPUP
-    ========================= */
+    /* APPOINTMENT POPUP */
 
     .appointment-modal {
       display: none;
@@ -522,6 +532,14 @@
       font-weight: bold;
     }
 
+    .contact-map-link {
+      display: inline-block;
+      margin-top: 10px;
+      color: #00a6a6 !important;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
     /* FOOTER */
     footer {
       background: #063b66;
@@ -645,7 +663,6 @@
         <a href="#doctor">डॉक्टर</a>
         <a href="#services">सेवाएं</a>
 
-        <!-- APPOINTMENT BUTTON -->
         <a href="#" id="navAppointment">
           📅 Appointment
         </a>
@@ -676,7 +693,6 @@
 
         <div class="hero-buttons">
 
-          <!-- APPOINTMENT BUTTON -->
           <a
             href="#"
             class="btn btn-appointment"
@@ -695,6 +711,7 @@
           <a
             href="https://wa.me/919036943638"
             target="_blank"
+            rel="noopener noreferrer"
             class="btn btn-whatsapp"
           >
             💬 WhatsApp
@@ -754,7 +771,20 @@
 
         <div class="info-box">
           <h3>📍 स्थान</h3>
-          <p>Baheri, Darbhanga, Bihar</p>
+
+          <p>
+            Baheri, Darbhanga, Bihar
+          </p>
+
+          <a
+            class="map-link"
+            href="https://www.google.com/maps/place/OM+SAI+DENTAL+CLINIC/@25.9986333,85.8678478,11z/data=!4m10!1m2!2m1!1z4KWQIOCkuOCkvuCkiCDgpKHgpYfgpILgpJ_gpLIg4KSV4KWN4KSy4KS_4KSo4KS_4KSVICBCYWhlcmksIERhcmJoYW5nYSwgQmloYXI!3m6!1s0x39ede900263c7c3f:0xf18a2c52aab53f08!8m2!3d25.9431486!4d86.0470667!15sCk3gpZAg4KS44KS-4KSIIOCkoeClh-CkguCkn-CksiDgpJXgpY3gpLLgpL_gpKjgpL_gpJUgIEJhaGVyaSwgRGFyYmhhbmdhLCBCaWhhcpIBBmRvY3RvcuABAA!16s%2Fg%2F11yxqbn6sy!5m2!1e4!1e2?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            📍 Google Maps पर रास्ता देखें
+          </a>
+
         </div>
 
         <div class="info-box">
@@ -862,11 +892,7 @@
     </section>
 
 
-    <!--
-      APPOINTMENT FORM
-      अब यह page पर नीचे दिखाई नहीं देगा।
-      केवल button click करने पर popup में खुलेगा।
-    -->
+    <!-- APPOINTMENT POPUP -->
 
     <div
       class="appointment-modal"
@@ -877,7 +903,6 @@
 
         <div class="appointment-card">
 
-          <!-- CLOSE BUTTON -->
           <button
             type="button"
             class="appointment-close"
@@ -900,7 +925,6 @@
 
           <form id="appointmentForm">
 
-            <!-- DATE -->
             <label for="appointmentDate">
               📅 तारीख चुनें
             </label>
@@ -912,7 +936,6 @@
             />
 
 
-            <!-- CLOSED MESSAGE -->
             <div
               id="closedMessage"
               class="closed-message"
@@ -922,7 +945,6 @@
             </div>
 
 
-            <!-- TIME -->
             <div class="time-title">
               🕙 समय चुनें
             </div>
@@ -987,7 +1009,6 @@
             />
 
 
-            <!-- NAME -->
             <label for="patientName">
               👤 मरीज का नाम
             </label>
@@ -1000,7 +1021,6 @@
             />
 
 
-            <!-- MOBILE -->
             <label for="patientMobile">
               📱 मोबाइल नंबर
             </label>
@@ -1025,7 +1045,6 @@
           </form>
 
 
-          <!-- SUCCESS -->
           <div
             id="bookingSuccess"
             class="booking-success"
@@ -1048,6 +1067,7 @@
               id="whatsappBooking"
               href="#"
               target="_blank"
+              rel="noopener noreferrer"
               class="whatsapp-booking"
             >
               💬 WhatsApp पर भेजें
@@ -1097,6 +1117,15 @@
             Baheri, Darbhanga, Bihar
           </p>
 
+          <a
+            class="contact-map-link"
+            href="https://www.google.com/maps/place/OM+SAI+DENTAL+CLINIC/@25.9986333,85.8678478,11z/data=!4m10!1m2!2m1!1z4KWQIOCkuOCkvuCkiCDgpKHgpYfgpILgpJ_gpLIg4KSV4KWN4KSy4KS_4KSo4KS_4KSVICBCYWhlcmksIERhcmJoYW5nYSwgQmloYXI!3m6!1s0x39ede900263c7c3f:0xf18a2c52aab53f08!8m2!3d25.9431486!4d86.0470667!15sCk3gpZAg4KS44KS-4KSIIOCkoeClh-CkguCkn-CksiDgpJXgpY3gpLLgpL_gpKjgpL_gpJUgIEJhaGVyaSwgRGFyYmhhbmdhLCBCaWhhcpIBBmRvY3RvcuABAA!16s%2Fg%2F11yxqbn6sy!5m2!1e4!1e2?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            📍 Google Maps पर रास्ता देखें
+          </a>
+
         </div>
 
 
@@ -1141,6 +1170,7 @@
             <a
               href="https://wa.me/919036943638"
               target="_blank"
+              rel="noopener noreferrer"
             >
               WhatsApp करें
             </a>
@@ -1215,8 +1245,6 @@
       document.getElementById("closeAppointment");
 
 
-    /* OPEN APPOINTMENT */
-
     function openAppointment(event) {
 
       event.preventDefault();
@@ -1226,8 +1254,6 @@
       document.body.style.overflow = "hidden";
     }
 
-
-    /* CLOSE APPOINTMENT */
 
     function closeAppointmentModal() {
 
@@ -1253,8 +1279,6 @@
     );
 
 
-    /* CLICK OUTSIDE POPUP TO CLOSE */
-
     appointmentModal.addEventListener(
       "click",
       function(event) {
@@ -1270,8 +1294,6 @@
       }
     );
 
-
-    /* ESC KEY TO CLOSE */
 
     document.addEventListener(
       "keydown",
@@ -1382,8 +1404,6 @@
         selectedDate.getDay();
 
 
-      /* SUNDAY */
-
       if (day === 0) {
 
         closedMessage.style.display =
@@ -1406,8 +1426,6 @@
         selectedTimeInput.value = "";
 
       }
-
-      /* MONDAY - SATURDAY */
 
       else {
 
@@ -1526,8 +1544,6 @@
           ).value.trim();
 
 
-        /* DATE CHECK */
-
         if (!date) {
 
           alert(
@@ -1538,8 +1554,6 @@
 
         }
 
-
-        /* SUNDAY CHECK */
 
         const selectedDate =
           new Date(
@@ -1561,8 +1575,6 @@
         }
 
 
-        /* TIME CHECK */
-
         if (!time) {
 
           alert(
@@ -1573,8 +1585,6 @@
 
         }
 
-
-        /* MOBILE CHECK */
 
         if (
           !/^[0-9]{10}$/.test(
@@ -1591,8 +1601,6 @@
         }
 
 
-        /* FORMAT DATE */
-
         const formattedDate =
           selectedDate.toLocaleDateString(
             "hi-IN",
@@ -1604,8 +1612,6 @@
           );
 
 
-        /* BOOKING DETAILS */
-
         bookingDetails.innerHTML = `
           <strong>मरीज:</strong> ${name}<br>
           <strong>मोबाइल:</strong> ${mobile}<br>
@@ -1614,8 +1620,6 @@
           <strong>क्लिनिक:</strong> ॐ साई डेंटल क्लिनिक
         `;
 
-
-        /* WHATSAPP MESSAGE */
 
         const message =
           `नमस्ते ॐ साई डेंटल क्लिनिक,%0A%0A` +
@@ -1630,8 +1634,6 @@
         whatsappBooking.href =
           `https://wa.me/919036943638?text=${message}`;
 
-
-        /* SHOW SUCCESS */
 
         bookingSuccess.style.display =
           "block";
