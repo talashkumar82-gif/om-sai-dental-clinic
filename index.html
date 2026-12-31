@@ -43,6 +43,13 @@
       font-weight: bold;
     }
 
+    #liveClock {
+      display: inline-block;
+      min-width: 90px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
     /* HEADER */
     header {
       background: white;
@@ -491,6 +498,7 @@
 
     /* MOBILE */
     @media (max-width: 800px) {
+
       .navbar {
         flex-direction: column;
         gap: 10px;
@@ -535,8 +543,10 @@
     }
 
     @media (max-width: 500px) {
+
       .topbar {
-        font-size: 13px;
+        font-size: 12px;
+        padding: 8px 6px;
       }
 
       .logo {
@@ -563,6 +573,10 @@
       .hero-buttons {
         width: 100%;
       }
+
+      #liveClock {
+        min-width: 75px;
+      }
     }
   </style>
 </head>
@@ -570,11 +584,14 @@
 <body>
 
   <!-- TOP BAR -->
-  <div class="topbar">   🕙 सोमवार – शनिवार: सुबह 10 बजे से शाम 6 बजे तक   &nbsp; | &nbsp;   🔴 रविवार: बंद   &nbsp; | &nbsp;   🕐 <span id="liveClock">00:00:00 PM</span> </div>
+  <div class="topbar">
     🕙 सोमवार – शनिवार: सुबह 10 बजे से शाम 6 बजे तक
     &nbsp; | &nbsp;
     🔴 रविवार: बंद
+    &nbsp; | &nbsp;
+    🕐 <span id="liveClock">00:00:00 PM</span>
   </div>
+
 
   <!-- HEADER -->
   <header>
@@ -821,7 +838,6 @@
 
           <form id="appointmentForm">
 
-            <!-- DATE -->
             <label for="appointmentDate">
               📅 तारीख चुनें
             </label>
@@ -833,7 +849,6 @@
             />
 
 
-            <!-- CLOSED MESSAGE -->
             <div
               id="closedMessage"
               class="closed-message"
@@ -843,7 +858,6 @@
             </div>
 
 
-            <!-- TIME -->
             <div class="time-title">
               🕙 समय चुनें
             </div>
@@ -908,7 +922,6 @@
             />
 
 
-            <!-- NAME -->
             <label for="patientName">
               👤 मरीज का नाम
             </label>
@@ -921,7 +934,6 @@
             />
 
 
-            <!-- MOBILE -->
             <label for="patientMobile">
               📱 मोबाइल नंबर
             </label>
@@ -1090,8 +1102,38 @@
   </footer>
 
 
-  <!-- APPOINTMENT JAVASCRIPT -->
   <script>
+
+    /* =========================
+       LIVE CLOCK
+    ========================= */
+
+    function updateClock() {
+
+      const now = new Date();
+
+      const time = now.toLocaleTimeString(
+        "en-IN",
+        {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true,
+          timeZone: "Asia/Kolkata"
+        }
+      );
+
+      document.getElementById("liveClock").textContent = time;
+    }
+
+    updateClock();
+
+    setInterval(updateClock, 1000);
+
+
+    /* =========================
+       APPOINTMENT SYSTEM
+    ========================= */
 
     const dateInput =
       document.getElementById("appointmentDate");
@@ -1118,7 +1160,8 @@
       document.getElementById("whatsappBooking");
 
 
-    /* TODAY DATE - LOCAL INDIA TIME */
+    /* TODAY DATE - INDIA LOCAL TIME */
+
     const today = new Date();
 
     const localToday =
@@ -1133,9 +1176,11 @@
 
 
     /* CHECK SUNDAY */
+
     function checkSunday() {
 
       if (!dateInput.value) {
+
         closedMessage.style.display = "none";
 
         timeSlots.forEach(slot => {
@@ -1144,6 +1189,7 @@
 
         return;
       }
+
 
       const selectedDate =
         new Date(
@@ -1154,7 +1200,6 @@
         selectedDate.getDay();
 
 
-      /* SUNDAY */
       if (day === 0) {
 
         closedMessage.style.display = "block";
@@ -1169,10 +1214,7 @@
 
         selectedTimeInput.value = "";
 
-      }
-
-      /* MONDAY - SATURDAY */
-      else {
+      } else {
 
         closedMessage.style.display = "none";
 
@@ -1186,6 +1228,7 @@
 
 
     /* DATE CHANGE */
+
     dateInput.addEventListener(
       "change",
       function () {
@@ -1203,6 +1246,7 @@
 
 
     /* TIME SLOT */
+
     timeSlots.forEach(slot => {
 
       slot.addEventListener(
@@ -1231,6 +1275,7 @@
 
 
     /* FORM SUBMIT */
+
     appointmentForm.addEventListener(
       "submit",
       function (event) {
@@ -1255,7 +1300,6 @@
           ).value.trim();
 
 
-        /* DATE CHECK */
         if (!date) {
 
           alert(
@@ -1266,11 +1310,11 @@
         }
 
 
-        /* SUNDAY CHECK */
         const selectedDate =
           new Date(
             date + "T00:00:00"
           );
+
 
         if (
           selectedDate.getDay() === 0
@@ -1284,7 +1328,6 @@
         }
 
 
-        /* TIME CHECK */
         if (!time) {
 
           alert(
@@ -1295,7 +1338,6 @@
         }
 
 
-        /* MOBILE CHECK */
         if (
           !/^[0-9]{10}$/.test(mobile)
         ) {
@@ -1308,7 +1350,6 @@
         }
 
 
-        /* FORMAT DATE */
         const formattedDate =
           selectedDate.toLocaleDateString(
             "hi-IN",
@@ -1320,7 +1361,6 @@
           );
 
 
-        /* BOOKING DETAILS */
         bookingDetails.innerHTML = `
           <strong>मरीज:</strong> ${name}<br>
           <strong>मोबाइल:</strong> ${mobile}<br>
@@ -1330,7 +1370,6 @@
         `;
 
 
-        /* WHATSAPP MESSAGE */
         const message =
           `नमस्ते ॐ साई डेंटल क्लिनिक,%0A%0A` +
           `मुझे Appointment बुक करना है।%0A%0A` +
@@ -1345,12 +1384,10 @@
           `https://wa.me/919036943638?text=${message}`;
 
 
-        /* SHOW SUCCESS */
         bookingSuccess.style.display =
           "block";
 
 
-        /* SCROLL */
         bookingSuccess.scrollIntoView({
           behavior: "smooth",
           block: "center"
