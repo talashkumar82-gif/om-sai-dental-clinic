@@ -307,22 +307,57 @@
       margin-bottom: 8px;
     }
 
-    /* APPOINTMENT */
-    .appointment-section {
-      background: #eaf8fb;
-      padding: 65px 20px;
+    /* =========================
+       APPOINTMENT POPUP
+    ========================= */
+
+    .appointment-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 9999;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .appointment-modal.show {
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .appointment-container {
+      width: 100%;
       max-width: 850px;
       margin: auto;
     }
 
     .appointment-card {
+      position: relative;
       background: white;
       padding: 35px;
       border-radius: 18px;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .appointment-close {
+      position: absolute;
+      top: 12px;
+      right: 15px;
+      width: 38px;
+      height: 38px;
+      border: none;
+      border-radius: 50%;
+      background: #f1f1f1;
+      color: #333;
+      font-size: 25px;
+      cursor: pointer;
+      line-height: 38px;
+    }
+
+    .appointment-close:hover {
+      background: #e5e5e5;
     }
 
     .appointment-card label {
@@ -559,6 +594,7 @@
 
       .appointment-card {
         padding: 22px;
+        padding-top: 50px;
       }
 
       .doctor-photo {
@@ -576,6 +612,10 @@
 
       #liveClock {
         min-width: 75px;
+      }
+
+      .appointment-modal {
+        padding: 10px;
       }
     }
   </style>
@@ -604,7 +644,12 @@
       <nav>
         <a href="#doctor">डॉक्टर</a>
         <a href="#services">सेवाएं</a>
-        <a href="#appointment">अपॉइंटमेंट</a>
+
+        <!-- APPOINTMENT BUTTON -->
+        <a href="#" id="navAppointment">
+          📅 Appointment
+        </a>
+
         <a href="#contact">संपर्क</a>
       </nav>
 
@@ -631,9 +676,11 @@
 
         <div class="hero-buttons">
 
+          <!-- APPOINTMENT BUTTON -->
           <a
-            href="#appointment"
+            href="#"
             class="btn btn-appointment"
+            id="heroAppointment"
           >
             📅 Appointment Book करें
           </a>
@@ -815,29 +862,45 @@
     </section>
 
 
-    <!-- APPOINTMENT -->
-    <section
-      class="appointment-section"
-      id="appointment"
+    <!--
+      APPOINTMENT FORM
+      अब यह page पर नीचे दिखाई नहीं देगा।
+      केवल button click करने पर popup में खुलेगा।
+    -->
+
+    <div
+      class="appointment-modal"
+      id="appointmentModal"
     >
 
       <div class="appointment-container">
 
-        <div class="section-title">
-
-          <h2>📅 Appointment Book करें</h2>
-
-          <p>
-            अपनी सुविधानुसार तारीख और समय चुनें
-          </p>
-
-        </div>
-
-
         <div class="appointment-card">
+
+          <!-- CLOSE BUTTON -->
+          <button
+            type="button"
+            class="appointment-close"
+            id="closeAppointment"
+          >
+            ×
+          </button>
+
+
+          <div class="section-title">
+
+            <h2>📅 Appointment Book करें</h2>
+
+            <p>
+              अपनी सुविधानुसार तारीख और समय चुनें
+            </p>
+
+          </div>
+
 
           <form id="appointmentForm">
 
+            <!-- DATE -->
             <label for="appointmentDate">
               📅 तारीख चुनें
             </label>
@@ -849,6 +912,7 @@
             />
 
 
+            <!-- CLOSED MESSAGE -->
             <div
               id="closedMessage"
               class="closed-message"
@@ -858,6 +922,7 @@
             </div>
 
 
+            <!-- TIME -->
             <div class="time-title">
               🕙 समय चुनें
             </div>
@@ -922,6 +987,7 @@
             />
 
 
+            <!-- NAME -->
             <label for="patientName">
               👤 मरीज का नाम
             </label>
@@ -934,6 +1000,7 @@
             />
 
 
+            <!-- MOBILE -->
             <label for="patientMobile">
               📱 मोबाइल नंबर
             </label>
@@ -992,7 +1059,7 @@
 
       </div>
 
-    </section>
+    </div>
 
 
     <!-- CONTACT -->
@@ -1132,35 +1199,142 @@
 
 
     /* =========================
+       APPOINTMENT POPUP
+    ========================= */
+
+    const appointmentModal =
+      document.getElementById("appointmentModal");
+
+    const heroAppointment =
+      document.getElementById("heroAppointment");
+
+    const navAppointment =
+      document.getElementById("navAppointment");
+
+    const closeAppointment =
+      document.getElementById("closeAppointment");
+
+
+    /* OPEN APPOINTMENT */
+
+    function openAppointment(event) {
+
+      event.preventDefault();
+
+      appointmentModal.classList.add("show");
+
+      document.body.style.overflow = "hidden";
+    }
+
+
+    /* CLOSE APPOINTMENT */
+
+    function closeAppointmentModal() {
+
+      appointmentModal.classList.remove("show");
+
+      document.body.style.overflow = "auto";
+    }
+
+
+    heroAppointment.addEventListener(
+      "click",
+      openAppointment
+    );
+
+    navAppointment.addEventListener(
+      "click",
+      openAppointment
+    );
+
+    closeAppointment.addEventListener(
+      "click",
+      closeAppointmentModal
+    );
+
+
+    /* CLICK OUTSIDE POPUP TO CLOSE */
+
+    appointmentModal.addEventListener(
+      "click",
+      function(event) {
+
+        if (
+          event.target === appointmentModal
+        ) {
+
+          closeAppointmentModal();
+
+        }
+
+      }
+    );
+
+
+    /* ESC KEY TO CLOSE */
+
+    document.addEventListener(
+      "keydown",
+      function(event) {
+
+        if (
+          event.key === "Escape"
+        ) {
+
+          closeAppointmentModal();
+
+        }
+
+      }
+    );
+
+
+    /* =========================
        APPOINTMENT SYSTEM
     ========================= */
 
     const dateInput =
-      document.getElementById("appointmentDate");
+      document.getElementById(
+        "appointmentDate"
+      );
 
     const timeSlots =
-      document.querySelectorAll(".time-slot");
+      document.querySelectorAll(
+        ".time-slot"
+      );
 
     const selectedTimeInput =
-      document.getElementById("selectedTime");
+      document.getElementById(
+        "selectedTime"
+      );
 
     const closedMessage =
-      document.getElementById("closedMessage");
+      document.getElementById(
+        "closedMessage"
+      );
 
     const appointmentForm =
-      document.getElementById("appointmentForm");
+      document.getElementById(
+        "appointmentForm"
+      );
 
     const bookingSuccess =
-      document.getElementById("bookingSuccess");
+      document.getElementById(
+        "bookingSuccess"
+      );
 
     const bookingDetails =
-      document.getElementById("bookingDetails");
+      document.getElementById(
+        "bookingDetails"
+      );
 
     const whatsappBooking =
-      document.getElementById("whatsappBooking");
+      document.getElementById(
+        "whatsappBooking"
+      );
 
 
-    /* TODAY DATE - INDIA LOCAL TIME */
+    /* TODAY DATE */
 
     const today = new Date();
 
@@ -1181,11 +1355,18 @@
 
       if (!dateInput.value) {
 
-        closedMessage.style.display = "none";
+        closedMessage.style.display =
+          "none";
 
-        timeSlots.forEach(slot => {
-          slot.classList.remove("disabled");
-        });
+        timeSlots.forEach(
+          slot => {
+
+            slot.classList.remove(
+              "disabled"
+            );
+
+          }
+        );
 
         return;
       }
@@ -1193,34 +1374,55 @@
 
       const selectedDate =
         new Date(
-          dateInput.value + "T00:00:00"
+          dateInput.value +
+          "T00:00:00"
         );
 
       const day =
         selectedDate.getDay();
 
 
+      /* SUNDAY */
+
       if (day === 0) {
 
-        closedMessage.style.display = "block";
+        closedMessage.style.display =
+          "block";
 
-        timeSlots.forEach(slot => {
+        timeSlots.forEach(
+          slot => {
 
-          slot.classList.add("disabled");
+            slot.classList.add(
+              "disabled"
+            );
 
-          slot.classList.remove("selected");
+            slot.classList.remove(
+              "selected"
+            );
 
-        });
+          }
+        );
 
         selectedTimeInput.value = "";
 
-      } else {
+      }
 
-        closedMessage.style.display = "none";
+      /* MONDAY - SATURDAY */
 
-        timeSlots.forEach(slot => {
-          slot.classList.remove("disabled");
-        });
+      else {
+
+        closedMessage.style.display =
+          "none";
+
+        timeSlots.forEach(
+          slot => {
+
+            slot.classList.remove(
+              "disabled"
+            );
+
+          }
+        );
 
       }
 
@@ -1231,13 +1433,20 @@
 
     dateInput.addEventListener(
       "change",
-      function () {
+      function() {
 
-        selectedTimeInput.value = "";
+        selectedTimeInput.value =
+          "";
 
-        timeSlots.forEach(slot => {
-          slot.classList.remove("selected");
-        });
+        timeSlots.forEach(
+          slot => {
+
+            slot.classList.remove(
+              "selected"
+            );
+
+          }
+        );
 
         checkSunday();
 
@@ -1247,38 +1456,55 @@
 
     /* TIME SLOT */
 
-    timeSlots.forEach(slot => {
+    timeSlots.forEach(
+      slot => {
 
-      slot.addEventListener(
-        "click",
-        function () {
+        slot.addEventListener(
+          "click",
+          function() {
 
-          if (
-            slot.classList.contains("disabled")
-          ) {
-            return;
+            if (
+              slot.classList.contains(
+                "disabled"
+              )
+            ) {
+
+              return;
+
+            }
+
+
+            timeSlots.forEach(
+              item => {
+
+                item.classList.remove(
+                  "selected"
+                );
+
+              }
+            );
+
+
+            slot.classList.add(
+              "selected"
+            );
+
+
+            selectedTimeInput.value =
+              slot.dataset.time;
+
           }
+        );
 
-          timeSlots.forEach(item => {
-            item.classList.remove("selected");
-          });
-
-          slot.classList.add("selected");
-
-          selectedTimeInput.value =
-            slot.dataset.time;
-
-        }
-      );
-
-    });
+      }
+    );
 
 
     /* FORM SUBMIT */
 
     appointmentForm.addEventListener(
       "submit",
-      function (event) {
+      function(event) {
 
         event.preventDefault();
 
@@ -1300,6 +1526,8 @@
           ).value.trim();
 
 
+        /* DATE CHECK */
+
         if (!date) {
 
           alert(
@@ -1307,12 +1535,16 @@
           );
 
           return;
+
         }
 
 
+        /* SUNDAY CHECK */
+
         const selectedDate =
           new Date(
-            date + "T00:00:00"
+            date +
+            "T00:00:00"
           );
 
 
@@ -1325,8 +1557,11 @@
           );
 
           return;
+
         }
 
+
+        /* TIME CHECK */
 
         if (!time) {
 
@@ -1335,11 +1570,16 @@
           );
 
           return;
+
         }
 
 
+        /* MOBILE CHECK */
+
         if (
-          !/^[0-9]{10}$/.test(mobile)
+          !/^[0-9]{10}$/.test(
+            mobile
+          )
         ) {
 
           alert(
@@ -1347,8 +1587,11 @@
           );
 
           return;
+
         }
 
+
+        /* FORMAT DATE */
 
         const formattedDate =
           selectedDate.toLocaleDateString(
@@ -1361,6 +1604,8 @@
           );
 
 
+        /* BOOKING DETAILS */
+
         bookingDetails.innerHTML = `
           <strong>मरीज:</strong> ${name}<br>
           <strong>मोबाइल:</strong> ${mobile}<br>
@@ -1369,6 +1614,8 @@
           <strong>क्लिनिक:</strong> ॐ साई डेंटल क्लिनिक
         `;
 
+
+        /* WHATSAPP MESSAGE */
 
         const message =
           `नमस्ते ॐ साई डेंटल क्लिनिक,%0A%0A` +
@@ -1383,6 +1630,8 @@
         whatsappBooking.href =
           `https://wa.me/919036943638?text=${message}`;
 
+
+        /* SHOW SUCCESS */
 
         bookingSuccess.style.display =
           "block";
