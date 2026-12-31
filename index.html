@@ -1,165 +1,483 @@
-```html
 <!DOCTYPE html>
 <html lang="hi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>ॐ साई डेंटल क्लिनिक | Dr. Arun Kumar</title>
+
   <meta name="description" content="ॐ साई डेंटल क्लिनिक - Dr. Arun Kumar, B.D.S., Oral & Dental Surgeon, Baheri, Darbhanga.">
+
   <style>
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
     body{
       font-family:Arial,Helvetica,sans-serif;
       color:#17324d;
       background:#f7fbfd;
       line-height:1.6;
     }
-    a{text-decoration:none;color:inherit}
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
     .topbar{
-      background:#083b66;color:#fff;text-align:center;
-      padding:8px 15px;font-size:14px;
+      background:#083b66;
+      color:#fff;
+      text-align:center;
+      padding:8px 15px;
+      font-size:14px;
     }
+
     header{
-      background:#fff;border-bottom:1px solid #e6eef3;
-      position:sticky;top:0;z-index:10;
+      background:#fff;
+      border-bottom:1px solid #e6eef3;
+      position:sticky;
+      top:0;
+      z-index:10;
     }
+
     .nav{
-      max-width:1150px;margin:auto;padding:14px 20px;
-      display:flex;align-items:center;justify-content:space-between;gap:20px;
+      max-width:1150px;
+      margin:auto;
+      padding:14px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
     }
-    .brand{display:flex;align-items:center;gap:12px}
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
     .tooth{
-      width:48px;height:48px;border-radius:50%;
-      background:#e9f7ff;display:grid;place-items:center;
+      width:48px;
+      height:48px;
+      border-radius:50%;
+      background:#e9f7ff;
+      display:grid;
+      place-items:center;
       font-size:27px;
     }
-    .brand h1{font-size:19px;color:#0a4676}
-    .brand p{font-size:12px;color:#718294}
-    .navlinks{display:flex;gap:22px;font-size:14px}
-    .navlinks a:hover{color:#0b82c9}
+
+    .brand h1{
+      font-size:19px;
+      color:#0a4676;
+    }
+
+    .brand p{
+      font-size:12px;
+      color:#718294;
+    }
+
+    .navlinks{
+      display:flex;
+      gap:22px;
+      font-size:14px;
+    }
+
+    .navlinks a:hover{
+      color:#0b82c9;
+    }
+
     .hero{
-      max-width:1150px;margin:auto;padding:70px 20px 60px;
-      display:grid;grid-template-columns:1.1fr .9fr;gap:45px;
+      max-width:1150px;
+      margin:auto;
+      padding:70px 20px 60px;
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:45px;
       align-items:center;
     }
+
     .tag{
-      display:inline-block;background:#e7f6ff;color:#0879b8;
-      padding:7px 13px;border-radius:30px;font-size:13px;font-weight:700;
+      display:inline-block;
+      background:#e7f6ff;
+      color:#0879b8;
+      padding:7px 13px;
+      border-radius:30px;
+      font-size:13px;
+      font-weight:700;
       margin-bottom:16px;
     }
-    .hero h2{font-size:clamp(38px,5vw,62px);line-height:1.08;margin-bottom:18px;color:#0b3555}
-    .hero h2 span{color:#0b82c9}
-    .hero p{font-size:18px;color:#607386;max-width:600px;margin-bottom:25px}
-    .buttons{display:flex;gap:12px;flex-wrap:wrap}
+
+    .hero h2{
+      font-size:clamp(38px,5vw,62px);
+      line-height:1.08;
+      margin-bottom:18px;
+      color:#0b3555;
+    }
+
+    .hero h2 span{
+      color:#0b82c9;
+    }
+
+    .hero p{
+      font-size:18px;
+      color:#607386;
+      max-width:600px;
+      margin-bottom:25px;
+    }
+
+    .buttons{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
     .btn{
-      display:inline-flex;align-items:center;justify-content:center;
-      padding:13px 21px;border-radius:9px;font-weight:700;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:13px 21px;
+      border-radius:9px;
+      font-weight:700;
       transition:.2s;
     }
-    .primary{background:#0b82c9;color:#fff;box-shadow:0 8px 20px #0b82c930}
-    .primary:hover{background:#076da9;transform:translateY(-2px)}
-    .secondary{background:#fff;color:#0b82c9;border:1px solid #b9dcec}
-    .secondary:hover{background:#eef9ff}
+
+    .primary{
+      background:#0b82c9;
+      color:#fff;
+      box-shadow:0 8px 20px #0b82c930;
+    }
+
+    .primary:hover{
+      background:#076da9;
+      transform:translateY(-2px);
+    }
+
+    .secondary{
+      background:#fff;
+      color:#0b82c9;
+      border:1px solid #b9dcec;
+    }
+
+    .secondary:hover{
+      background:#eef9ff;
+    }
+
     .doctor-card{
       background:linear-gradient(145deg,#eaf8ff,#fff);
-      border:1px solid #d9edf7;border-radius:24px;padding:30px;
+      border:1px solid #d9edf7;
+      border-radius:24px;
+      padding:30px;
       box-shadow:0 18px 45px #1a527715;
     }
+
     .photo-placeholder{
-      height:230px;border-radius:18px;background:#dceff8;
-      display:flex;align-items:center;justify-content:center;
-      color:#4381a0;font-size:15px;margin-bottom:22px;
+      height:230px;
+      border-radius:18px;
+      background:#dceff8;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#4381a0;
+      font-size:15px;
+      margin-bottom:22px;
       border:2px dashed #a9cfdf;
     }
-    .doctor-card h3{font-size:25px;color:#0a416a}
-    .doctor-card .degree{color:#0b82c9;font-weight:700;margin:4px 0}
-    .doctor-card .small{font-size:14px;color:#667b8d}
+
+    .doctor-card h3{
+      font-size:25px;
+      color:#0a416a;
+    }
+
+    .doctor-card .degree{
+      color:#0b82c9;
+      font-weight:700;
+      margin:4px 0;
+    }
+
+    .doctor-card .small{
+      font-size:14px;
+      color:#667b8d;
+    }
+
     .info-strip{
-      background:#083b66;color:#fff;
-      display:grid;grid-template-columns:repeat(3,1fr);
-      max-width:1150px;margin:0 auto 60px;border-radius:16px;
+      background:#083b66;
+      color:#fff;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      max-width:1150px;
+      margin:0 auto 60px;
+      border-radius:16px;
       overflow:hidden;
     }
-    .info{padding:22px;text-align:center;border-right:1px solid #ffffff22}
-    .info:last-child{border:0}
-    .info strong{display:block;font-size:16px;margin-bottom:4px}
-    .info span{font-size:14px;color:#c9e4f5}
-    section{max-width:1150px;margin:0 auto;padding:20px}
-    .section-title{text-align:center;margin-bottom:35px}
-    .section-title h2{font-size:32px;color:#0b3555}
-    .section-title p{color:#718294}
-    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+
+    .info{
+      padding:22px;
+      text-align:center;
+      border-right:1px solid #ffffff22;
+    }
+
+    .info:last-child{
+      border:0;
+    }
+
+    .info strong{
+      display:block;
+      font-size:16px;
+      margin-bottom:4px;
+    }
+
+    .info span{
+      font-size:14px;
+      color:#c9e4f5;
+    }
+
+    section{
+      max-width:1150px;
+      margin:0 auto;
+      padding:20px;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:35px;
+    }
+
+    .section-title h2{
+      font-size:32px;
+      color:#0b3555;
+    }
+
+    .section-title p{
+      color:#718294;
+    }
+
+    .services{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
     .service{
-      background:#fff;border:1px solid #e5eef3;border-radius:15px;
-      padding:23px;box-shadow:0 8px 25px #17324d08;
+      background:#fff;
+      border:1px solid #e5eef3;
+      border-radius:15px;
+      padding:23px;
+      box-shadow:0 8px 25px #17324d08;
     }
-    .service .icon{font-size:25px;margin-bottom:8px}
-    .service h3{font-size:18px;margin-bottom:6px}
-    .service p{font-size:14px;color:#718294}
+
+    .service .icon{
+      font-size:25px;
+      margin-bottom:8px;
+    }
+
+    .service h3{
+      font-size:18px;
+      margin-bottom:6px;
+    }
+
+    .service p{
+      font-size:14px;
+      color:#718294;
+    }
+
     .about{
-      margin-top:65px;background:#eef8fc;border-radius:22px;padding:35px;
-      display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;
+      margin-top:65px;
+      background:#eef8fc;
+      border-radius:22px;
+      padding:35px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:30px;
+      align-items:center;
     }
-    .about h2{font-size:30px;margin-bottom:12px}
-    .about p{color:#64788a}
-    .details{background:#fff;border-radius:16px;padding:24px}
-    .details div{padding:11px 0;border-bottom:1px solid #edf1f3}
-    .details div:last-child{border:0}
-    .details b{display:inline-block;min-width:145px}
+
+    .about h2{
+      font-size:30px;
+      margin-bottom:12px;
+    }
+
+    .about p{
+      color:#64788a;
+    }
+
+    .details{
+      background:#fff;
+      border-radius:16px;
+      padding:24px;
+    }
+
+    .details div{
+      padding:11px 0;
+      border-bottom:1px solid #edf1f3;
+    }
+
+    .details div:last-child{
+      border:0;
+    }
+
+    .details b{
+      display:inline-block;
+      min-width:145px;
+    }
+
     .contact{
-      margin:60px 0;background:#0b82c9;color:#fff;border-radius:22px;
-      padding:38px;display:flex;align-items:center;justify-content:space-between;gap:25px;
+      margin:60px 0;
+      background:#0b82c9;
+      color:#fff;
+      border-radius:22px;
+      padding:38px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:25px;
     }
-    .contact h2{font-size:30px}
-    .contact p{color:#d9f1ff;margin-top:5px}
-    .contact .btn{background:#fff;color:#086da8}
-    footer{background:#062d4e;color:#c7d9e6;text-align:center;padding:25px 20px;margin-top:20px}
-    footer strong{color:#fff}
+
+    .contact h2{
+      font-size:30px;
+    }
+
+    .contact p{
+      color:#d9f1ff;
+      margin-top:5px;
+    }
+
+    .contact .btn{
+      background:#fff;
+      color:#086da8;
+    }
+
+    footer{
+      background:#062d4e;
+      color:#c7d9e6;
+      text-align:center;
+      padding:25px 20px;
+      margin-top:20px;
+    }
+
+    footer strong{
+      color:#fff;
+    }
+
     @media(max-width:800px){
-      .navlinks{display:none}
-      .hero{grid-template-columns:1fr;padding-top:45px}
-      .info-strip{grid-template-columns:1fr;margin:0 20px 45px}
-      .info{border-right:0;border-bottom:1px solid #ffffff22}
-      .services{grid-template-columns:1fr 1fr}
-      .about{grid-template-columns:1fr}
-      .contact{flex-direction:column;align-items:flex-start}
+
+      .navlinks{
+        display:none;
+      }
+
+      .hero{
+        grid-template-columns:1fr;
+        padding-top:45px;
+      }
+
+      .info-strip{
+        grid-template-columns:1fr;
+        margin:0 20px 45px;
+      }
+
+      .info{
+        border-right:0;
+        border-bottom:1px solid #ffffff22;
+      }
+
+      .services{
+        grid-template-columns:1fr 1fr;
+      }
+
+      .about{
+        grid-template-columns:1fr;
+      }
+
+      .contact{
+        flex-direction:column;
+        align-items:flex-start;
+      }
     }
+
     @media(max-width:520px){
-      .hero h2{font-size:40px}
-      .services{grid-template-columns:1fr}
-      .about{padding:25px}
-      .contact{padding:28px}
+
+      .hero h2{
+        font-size:40px;
+      }
+
+      .services{
+        grid-template-columns:1fr;
+      }
+
+      .about{
+        padding:25px;
+      }
+
+      .contact{
+        padding:28px;
+      }
     }
   </style>
 </head>
+
 <body>
 
-  <div class="topbar">मिलने का समय: सुबह 10 बजे से शाम 6 बजे तक</div>
+  <div class="topbar">
+    मिलने का समय: सुबह 10 बजे से शाम 6 बजे तक
+  </div>
 
   <header>
+
     <nav class="nav">
+
       <a class="brand" href="#">
-        <div class="tooth">🦷</div>
-        <div>
-          <h1>ॐ साई डेंटल क्लिनिक</h1>
-          <p>Dr. Arun Kumar • Oral & Dental Surgeon</p>
+
+        <div class="tooth">
+          🦷
         </div>
+
+        <div>
+
+          <h1>ॐ साई डेंटल क्लिनिक</h1>
+
+          <p>
+            Dr. Arun Kumar • Oral & Dental Surgeon
+          </p>
+
+        </div>
+
       </a>
 
       <div class="navlinks">
-        <a href="#about">डॉक्टर</a>
-        <a href="#services">सेवाएं</a>
-        <a href="#contact">संपर्क</a>
+
+        <a href="#about">
+          डॉक्टर
+        </a>
+
+        <a href="#services">
+          सेवाएं
+        </a>
+
+        <a href="#contact">
+          संपर्क
+        </a>
+
       </div>
+
     </nav>
+
   </header>
 
   <main>
 
     <div class="hero">
+
       <div>
-        <span class="tag">ORAL & DENTAL SURGEON</span>
+
+        <span class="tag">
+          ORAL & DENTAL SURGEON
+        </span>
 
         <h2>
           आपके दांतों की<br>
@@ -172,24 +490,38 @@
         </p>
 
         <div class="buttons">
+
           <a class="btn primary" href="tel:+919036943638">
             📞 कॉल करें
           </a>
-<a class="btn" href="https://wa.me/919036943638" target="_blank">
-  WhatsApp करें
-</a>
+
+          <a
+            class="btn primary"
+            href="https://wa.me/919036943638"
+            target="_blank"
+            rel="noopener"
+          >
+            💬 WhatsApp करें
+          </a>
+
           <a class="btn secondary" href="#contact">
             क्लिनिक की जानकारी
           </a>
+
         </div>
+
       </div>
 
+
       <div class="doctor-card">
+
         <div class="photo-placeholder">
           यहां डॉक्टर की फोटो लगेगी
         </div>
 
-        <h3>Dr. Arun Kumar</h3>
+        <h3>
+          Dr. Arun Kumar
+        </h3>
 
         <div class="degree">
           B.D.S. (R.G.U.H.S.)
@@ -202,87 +534,177 @@
         <div class="small">
           Oral & Dental Surgeon
         </div>
+
       </div>
+
     </div>
+
 
     <div class="info-strip">
 
       <div class="info">
-        <strong>🕙 समय</strong>
-        <span>10 AM – 6 PM</span>
+
+        <strong>
+          🕙 समय
+        </strong>
+
+        <span>
+          10 AM – 6 PM
+        </span>
+
       </div>
 
-      <div class="info">
-        <strong>📍 स्थान</strong>
-        <span>बहेरी, दरभंगा</span>
-      </div>
 
       <div class="info">
-        <strong>📞 संपर्क</strong>
-        <span>9036943638</span>
+
+        <strong>
+          📍 स्थान
+        </strong>
+
+        <span>
+          बहेरी, दरभंगा
+        </span>
+
+      </div>
+
+
+      <div class="info">
+
+        <strong>
+          📞 संपर्क
+        </strong>
+
+        <span>
+          9036943638
+        </span>
+
       </div>
 
     </div>
 
+
     <section id="services">
 
       <div class="section-title">
-        <h2>दंत चिकित्सा सेवाएं</h2>
-        <p>क्लिनिक में उपलब्ध प्रमुख सेवाएं</p>
+
+        <h2>
+          दंत चिकित्सा सेवाएं
+        </h2>
+
+        <p>
+          क्लिनिक में उपलब्ध प्रमुख सेवाएं
+        </p>
+
       </div>
+
 
       <div class="services">
 
         <div class="service">
-          <div class="icon">🦷</div>
-          <h3>Dental Check-up</h3>
+
+          <div class="icon">
+            🦷
+          </div>
+
+          <h3>
+            Dental Check-up
+          </h3>
+
           <p>
             दांतों और मुंह की सामान्य जांच एवं परामर्श।
           </p>
+
         </div>
 
+
         <div class="service">
-          <div class="icon">✨</div>
-          <h3>Cleaning</h3>
+
+          <div class="icon">
+            ✨
+          </div>
+
+          <h3>
+            Cleaning
+          </h3>
+
           <p>
             दांतों की सफाई से संबंधित उपचार।
           </p>
+
         </div>
 
+
         <div class="service">
-          <div class="icon">🔧</div>
-          <h3>Dental Filling</h3>
+
+          <div class="icon">
+            🔧
+          </div>
+
+          <h3>
+            Dental Filling
+          </h3>
+
           <p>
             दांतों में filling से संबंधित उपचार।
           </p>
+
         </div>
 
+
         <div class="service">
-          <div class="icon">🩺</div>
-          <h3>Oral & Dental Care</h3>
+
+          <div class="icon">
+            🩺
+          </div>
+
+          <h3>
+            Oral & Dental Care
+          </h3>
+
           <p>
             दांत और मुंह से जुड़ी समस्याओं के लिए परामर्श।
           </p>
+
         </div>
 
+
         <div class="service">
-          <div class="icon">🦷</div>
-          <h3>Dental Treatment</h3>
+
+          <div class="icon">
+            🦷
+          </div>
+
+          <h3>
+            Dental Treatment
+          </h3>
+
           <p>
             आवश्यकता के अनुसार दंत चिकित्सा उपचार।
           </p>
+
         </div>
 
+
         <div class="service">
-          <div class="icon">👨‍⚕️</div>
-          <h3>Dental Consultation</h3>
+
+          <div class="icon">
+            👨‍⚕️
+          </div>
+
+          <h3>
+            Dental Consultation
+          </h3>
+
           <p>
             समस्या के अनुसार डॉक्टर से परामर्श।
           </p>
+
         </div>
 
       </div>
+
     </section>
+
 
     <section id="about">
 
@@ -290,9 +712,13 @@
 
         <div>
 
-          <span class="tag">ABOUT THE CLINIC</span>
+          <span class="tag">
+            ABOUT THE CLINIC
+          </span>
 
-          <h2>Dr. Arun Kumar</h2>
+          <h2>
+            Dr. Arun Kumar
+          </h2>
 
           <p>
             B.D.S. (R.G.U.H.S.), M.R.A.D.C. Bangalore
@@ -301,32 +727,58 @@
           </p>
 
           <p style="margin-top:15px">
+
             यह वेबसाइट क्लिनिक और डॉक्टर से जुड़ी आवश्यक जानकारी
             मरीजों तक आसानी से पहुंचाने के लिए बनाई गई है।
+
           </p>
 
         </div>
 
+
         <div class="details">
 
           <div>
-            <b>क्लिनिक</b>
+
+            <b>
+              क्लिनिक
+            </b>
+
             ॐ साई डेंटल क्लिनिक
+
           </div>
 
+
           <div>
-            <b>रजिस्ट्रेशन</b>
+
+            <b>
+              रजिस्ट्रेशन
+            </b>
+
             6706/A
+
           </div>
 
+
           <div>
-            <b>समय</b>
+
+            <b>
+              समय
+            </b>
+
             10 AM – 6 PM
+
           </div>
 
+
           <div>
-            <b>स्थान</b>
+
+            <b>
+              स्थान
+            </b>
+
             बहेरी, दरभंगा
+
           </div>
 
         </div>
@@ -335,21 +787,40 @@
 
     </section>
 
+
     <section id="contact">
 
       <div class="contact">
 
         <div>
-          <h2>क्लिनिक से संपर्क करें</h2>
+
+          <h2>
+            क्लिनिक से संपर्क करें
+          </h2>
 
           <p>
             अपॉइंटमेंट या अधिक जानकारी के लिए कॉल करें।
           </p>
+
         </div>
 
-        <a class="btn" href="tel:+919036943638">
-          📞 9036943638
-        </a>
+
+        <div class="buttons">
+
+          <a class="btn" href="tel:+919036943638">
+            📞 9036943638
+          </a>
+
+          <a
+            class="btn"
+            href="https://wa.me/919036943638"
+            target="_blank"
+            rel="noopener"
+          >
+            💬 WhatsApp
+          </a>
+
+        </div>
 
       </div>
 
@@ -357,12 +828,17 @@
 
   </main>
 
+
   <footer>
 
-    <strong>ॐ साई डेंटल क्लिनिक</strong>
+    <strong>
+      ॐ साई डेंटल क्लिनिक
+    </strong>
+
     <br>
 
     Dr. Arun Kumar • Oral & Dental Surgeon
+
     <br>
 
     <small>
@@ -373,4 +849,3 @@
 
 </body>
 </html>
-```
