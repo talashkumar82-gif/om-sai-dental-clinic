@@ -1,16 +1,15 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <title>ॐ साई डेंटल क्लिनिक | Baheri, Darbhanga</title>
 
   <meta
     name="description"
-    content="ॐ साई डेंटल क्लिनिक, Baheri Darbhanga में दांतों की उचित देखभाल और उपचार। Dr. Arun Kumar, B.D.S."
-  >
+    content="ॐ साई डेंटल क्लिनिक - Dr. Arun Kumar, B.D.S., Oral & Dental Surgeon, Baheri, Darbhanga."
+  />
 
   <style>
     * {
@@ -25,8 +24,8 @@
 
     body {
       font-family: Arial, "Noto Sans Devanagari", sans-serif;
-      background: #f5fbfc;
-      color: #17343b;
+      background: #f5fbff;
+      color: #17324d;
       line-height: 1.6;
     }
 
@@ -34,124 +33,89 @@
       text-decoration: none;
     }
 
-    /* ================= TOP BAR ================= */
-
+    /* TOP BAR */
     .topbar {
-      background: #063b45;
-      color: #fff;
-      padding: 8px 20px;
-      font-size: 14px;
+      background: #063b66;
+      color: white;
+      text-align: center;
+      padding: 10px 15px;
+      font-size: 15px;
+      font-weight: bold;
     }
 
-    .topbar-inner {
-      max-width: 1200px;
-      margin: auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
+    #liveClock {
+      display: inline-block;
+      min-width: 90px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
     }
 
-    /* ================= HEADER ================= */
-
+    /* HEADER */
     header {
-      background: #ffffff;
+      background: white;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
       position: sticky;
       top: 0;
       z-index: 1000;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
     }
 
-    .nav {
-      max-width: 1200px;
+    .navbar {
+      max-width: 1150px;
       margin: auto;
-      min-height: 70px;
-      padding: 10px 20px;
-
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 20px;
+      padding: 15px 20px;
     }
 
     .logo {
-      font-size: 23px;
-      font-weight: bold;
-      color: #007d83;
+      color: #063b66;
+      font-size: 22px;
+      font-weight: 800;
     }
 
-    .logo small {
-      display: block;
-      font-size: 12px;
-      color: #555;
-      font-weight: normal;
+    .logo span {
+      color: #00a6a6;
     }
 
-    .nav-links {
+    nav {
       display: flex;
-      gap: 22px;
-      align-items: center;
+      gap: 25px;
     }
 
-    .nav-links a {
-      color: #17343b;
-      font-weight: bold;
-      font-size: 15px;
+    nav a {
+      color: #17324d;
+      font-weight: 600;
     }
 
-    .nav-links a:hover {
-      color: #009ca3;
+    nav a:hover {
+      color: #00a6a6;
     }
 
-    /* ================= WEBSITE BANNER ================= */
-
-    .website-banner {
-      width: 100%;
-      margin: 0;
-      padding: 0;
-      background: #ffffff;
-      overflow: hidden;
-    }
-
-    .website-banner img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    /* ================= HERO ================= */
-
+    /* HERO */
     .hero {
-      background:
-        linear-gradient(
-          135deg,
-          #006d75,
-          #00a6a6
-        );
-
-      color: white;
-      padding: 75px 20px;
-    }
-
-    .hero-inner {
-      max-width: 1200px;
+      max-width: 1150px;
       margin: auto;
-
+      padding: 65px 20px;
       display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 50px;
       align-items: center;
-      gap: 40px;
     }
 
     .hero h1 {
-      font-size: 46px;
-      line-height: 1.2;
-      margin-bottom: 18px;
+      font-size: 44px;
+      color: #063b66;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 span {
+      color: #00a6a6;
     }
 
     .hero p {
-      font-size: 19px;
-      max-width: 650px;
+      font-size: 18px;
+      color: #526b80;
       margin-bottom: 25px;
     }
 
@@ -168,86 +132,92 @@
       font-weight: bold;
       border: none;
       cursor: pointer;
-      font-size: 15px;
+      transition: 0.2s;
     }
 
-    .btn-white {
-      background: white;
-      color: #007d83;
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: #00a6a6;
+      color: white;
     }
 
     .btn-call {
-      background: #083d45;
+      background: #063b66;
       color: white;
     }
 
     .btn-whatsapp {
-      background: #128c7e;
+      background: #25d366;
       color: white;
     }
 
-    /* ================= DOCTOR ================= */
-
-    .doctor-section {
-      max-width: 1100px;
-      margin: 45px auto;
-      padding: 0 20px;
+    .btn-appointment {
+      background: #e98b18;
+      color: white;
     }
 
+    /* DOCTOR CARD */
     .doctor-card {
       background: white;
+      padding: 25px;
       border-radius: 18px;
-      padding: 30px;
-
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 35px;
-      align-items: center;
-
-      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      text-align: center;
     }
 
-    .doctor-image {
+    .doctor-photo {
+      width: 210px;
+      height: 210px;
+      margin: auto;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #eaf7fa;
+      border: 6px solid #e5f4f6;
+    }
+
+    .doctor-photo img {
       width: 100%;
-      border-radius: 15px;
-      display: block;
+      height: 100%;
+      object-fit: cover;
     }
 
     .doctor-card h2 {
-      color: #007d83;
-      margin-bottom: 8px;
-    }
-
-    .doctor-card h3 {
-      margin-bottom: 12px;
+      margin-top: 20px;
+      color: #063b66;
     }
 
     .doctor-card p {
-      margin-bottom: 8px;
+      color: #607789;
+      margin-top: 5px;
     }
 
-    /* ================= INFO STRIP ================= */
-
+    /* INFO STRIP */
     .info-strip {
-      max-width: 1200px;
-      margin: 35px auto;
-      padding: 0 20px;
+      background: #063b66;
+      color: white;
+    }
 
+    .info-container {
+      max-width: 1150px;
+      margin: auto;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .info-box {
-      background: #063b45;
-      color: white;
-      padding: 22px;
-      border-radius: 12px;
+      gap: 20px;
+      padding: 25px 20px;
       text-align: center;
     }
 
     .info-box h3 {
-      margin-bottom: 7px;
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .info-box p {
+      font-size: 14px;
+      opacity: 0.9;
     }
 
     .map-link {
@@ -262,12 +232,15 @@
       color: #7ff5f5;
     }
 
-    /* ================= COMMON SECTION ================= */
+    /* COMMON SECTION */
+    section {
+      scroll-margin-top: 90px;
+    }
 
     .section {
-      max-width: 1200px;
-      margin: 70px auto;
-      padding: 0 20px;
+      max-width: 1150px;
+      margin: auto;
+      padding: 65px 20px;
     }
 
     .section-title {
@@ -276,17 +249,16 @@
     }
 
     .section-title h2 {
-      color: #007d83;
+      color: #063b66;
       font-size: 32px;
       margin-bottom: 8px;
     }
 
     .section-title p {
-      color: #666;
+      color: #6b7f90;
     }
 
-    /* ================= SERVICES ================= */
-
+    /* SERVICES */
     .services-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -296,107 +268,237 @@
     .service-card {
       background: white;
       padding: 28px 22px;
-      border-radius: 15px;
+      border-radius: 14px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
       text-align: center;
-
-      box-shadow: 0 7px 25px rgba(0,0,0,0.07);
-
-      transition: 0.25s;
+      transition: 0.2s;
     }
 
     .service-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
     }
 
     .service-icon {
-      font-size: 42px;
-      margin-bottom: 10px;
+      font-size: 38px;
+      margin-bottom: 12px;
     }
 
     .service-card h3 {
-      color: #007d83;
+      color: #063b66;
       margin-bottom: 8px;
     }
 
-    /* ================= ABOUT ================= */
+    .service-card p {
+      color: #6b7f90;
+      font-size: 14px;
+    }
 
+    /* ABOUT */
     .about-box {
       background: white;
+      border-radius: 16px;
       padding: 35px;
-      border-radius: 15px;
-      box-shadow: 0 7px 25px rgba(0,0,0,0.07);
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+      text-align: center;
+    }
+
+    .about-box h2 {
+      color: #063b66;
+      margin-bottom: 10px;
+    }
+
+    .about-box .qualification {
+      color: #00a6a6;
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 12px;
     }
 
     .about-box p {
-      margin-bottom: 15px;
+      color: #607789;
+      margin-bottom: 8px;
     }
 
-    /* ================= APPOINTMENT ================= */
+    /* APPOINTMENT POPUP */
 
-    .appointment-section {
-      background: #e9f8f8;
-      padding: 65px 20px;
+    .appointment-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 9999;
+      padding: 20px;
+      overflow-y: auto;
     }
 
-    .appointment-box {
-      max-width: 700px;
+    .appointment-modal.show {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .appointment-container {
+      width: 100%;
+      max-width: 850px;
       margin: auto;
+    }
+
+    .appointment-card {
+      position: relative;
       background: white;
-      padding: 30px;
-      border-radius: 15px;
-      box-shadow: 0 7px 25px rgba(0,0,0,0.08);
+      padding: 35px;
+      border-radius: 18px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
     }
 
-    .appointment-box h2 {
-      text-align: center;
-      color: #007d83;
-      margin-bottom: 25px;
+    .appointment-close {
+      position: absolute;
+      top: 12px;
+      right: 15px;
+      width: 38px;
+      height: 38px;
+      border: none;
+      border-radius: 50%;
+      background: #f1f1f1;
+      color: #333;
+      font-size: 25px;
+      cursor: pointer;
+      line-height: 38px;
     }
 
-    .form-group {
-      margin-bottom: 17px;
+    .appointment-close:hover {
+      background: #e5e5e5;
     }
 
-    .form-group label {
+    .appointment-card label {
       display: block;
-      margin-bottom: 6px;
+      color: #17324d;
+      font-weight: bold;
+      margin-bottom: 7px;
+      margin-top: 18px;
+    }
+
+    .appointment-card input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ccd9e2;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .appointment-card input:focus {
+      border-color: #00a6a6;
+    }
+
+    .time-title {
+      margin-top: 22px;
+      margin-bottom: 10px;
       font-weight: bold;
     }
 
-    .form-group input,
-    .form-group select {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #ccd9dc;
-      border-radius: 7px;
-      font-size: 15px;
+    .time-slots {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
     }
 
-    .submit-btn {
-      width: 100%;
-      background: #007d83;
+    .time-slot {
+      padding: 12px 8px;
+      background: #f3f8fa;
+      border: 1px solid #d5e3e8;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      font-weight: bold;
+      color: #17324d;
+      transition: 0.2s;
+    }
+
+    .time-slot:hover {
+      border-color: #00a6a6;
+      background: #e9fbfb;
+    }
+
+    .time-slot.selected {
+      background: #00a6a6;
       color: white;
+      border-color: #00a6a6;
+    }
+
+    .time-slot.disabled {
+      background: #eeeeee;
+      color: #999;
+      cursor: not-allowed;
+      border-color: #ddd;
+    }
+
+    .closed-message {
+      display: none;
+      margin-top: 15px;
       padding: 14px;
+      border-radius: 8px;
+      background: #fff0f0;
+      color: #c62828;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .appointment-submit {
+      width: 100%;
+      margin-top: 25px;
+      padding: 15px;
+      background: #063b66;
+      color: white;
       border: none;
       border-radius: 8px;
+      font-size: 17px;
       font-weight: bold;
       cursor: pointer;
-      font-size: 16px;
     }
 
-    .submit-btn:hover {
-      background: #005d62;
+    .appointment-submit:hover {
+      background: #052f52;
     }
 
-    .booking-result {
-      margin-top: 20px;
-      padding: 15px;
-      background: #e9f8f8;
-      border-radius: 8px;
+    .booking-success {
       display: none;
+      margin-top: 25px;
+      padding: 25px;
+      background: #effcf5;
+      border: 1px solid #b9e8cb;
+      border-radius: 12px;
+      text-align: center;
     }
 
-    /* ================= CONTACT ================= */
+    .success-icon {
+      font-size: 45px;
+      margin-bottom: 10px;
+    }
+
+    .booking-success h3 {
+      color: #178542;
+      margin-bottom: 10px;
+    }
+
+    .booking-details {
+      color: #425b6d;
+      margin-bottom: 18px;
+    }
+
+    .whatsapp-booking {
+      display: inline-block;
+      background: #25d366;
+      color: white;
+      padding: 13px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    /* CONTACT */
+    .contact-section {
+      background: white;
+    }
 
     .contact-grid {
       display: grid;
@@ -405,20 +507,28 @@
     }
 
     .contact-card {
-      background: white;
+      background: #f5fbff;
       padding: 25px;
-      border-radius: 15px;
+      border-radius: 14px;
       text-align: center;
-      box-shadow: 0 7px 25px rgba(0,0,0,0.07);
     }
 
-    .contact-card h3 {
-      color: #007d83;
+    .contact-card .icon {
+      font-size: 32px;
       margin-bottom: 10px;
     }
 
+    .contact-card h3 {
+      color: #063b66;
+      margin-bottom: 7px;
+    }
+
+    .contact-card p {
+      color: #607789;
+    }
+
     .contact-card a {
-      color: #007d83;
+      color: #00a6a6;
       font-weight: bold;
     }
 
@@ -430,47 +540,33 @@
       text-decoration: underline;
     }
 
-    /* ================= FOOTER ================= */
-
+    /* FOOTER */
     footer {
-      background: #063b45;
+      background: #063b66;
       color: white;
       text-align: center;
-      padding: 25px 20px;
-      margin-top: 50px;
+      padding: 25px 15px;
+      font-size: 14px;
     }
 
-    footer p {
-      margin-bottom: 5px;
-    }
-
-    /* ================= MOBILE ================= */
-
+    /* MOBILE */
     @media (max-width: 800px) {
 
-      .topbar-inner {
+      .navbar {
         flex-direction: column;
-        text-align: center;
+        gap: 10px;
       }
 
-      .nav {
-        flex-direction: column;
-        padding: 15px;
-      }
-
-      .nav-links {
+      nav {
+        gap: 15px;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 14px;
       }
 
       .hero {
-        padding: 50px 20px;
-      }
-
-      .hero-inner {
         grid-template-columns: 1fr;
         text-align: center;
+        padding: 45px 20px;
       }
 
       .hero h1 {
@@ -481,18 +577,9 @@
         justify-content: center;
       }
 
-      .doctor-card {
+      .info-container {
         grid-template-columns: 1fr;
-        text-align: center;
-      }
-
-      .doctor-image {
-        max-width: 280px;
-        margin: auto;
-      }
-
-      .info-strip {
-        grid-template-columns: 1fr;
+        gap: 15px;
       }
 
       .services-grid {
@@ -503,41 +590,50 @@
         grid-template-columns: 1fr;
       }
 
-      .section-title h2 {
-        font-size: 28px;
+      .time-slots {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
     @media (max-width: 500px) {
 
+      .topbar {
+        font-size: 12px;
+        padding: 8px 6px;
+      }
+
       .logo {
-        font-size: 20px;
-        text-align: center;
+        font-size: 19px;
       }
 
-      .hero h1 {
-        font-size: 30px;
+      .section-title h2 {
+        font-size: 27px;
       }
 
-      .hero p {
-        font-size: 16px;
+      .appointment-card {
+        padding: 22px;
+        padding-top: 50px;
+      }
+
+      .doctor-photo {
+        width: 180px;
+        height: 180px;
       }
 
       .btn {
         width: 100%;
-        text-align: center;
       }
 
-      .doctor-card {
-        padding: 20px;
+      .hero-buttons {
+        width: 100%;
       }
 
-      .about-box {
-        padding: 22px;
+      #liveClock {
+        min-width: 75px;
       }
 
-      .appointment-box {
-        padding: 20px;
+      .appointment-modal {
+        padding: 10px;
       }
     }
   </style>
@@ -545,558 +641,551 @@
 
 <body>
 
-  <!-- ================= TOP BAR ================= -->
-
+  <!-- TOP BAR -->
   <div class="topbar">
-    <div class="topbar-inner">
-      <div>
-        🕐 सोमवार – शनिवार: 10:00 AM – 6:00 PM
-        &nbsp; | &nbsp;
-        रविवार: बंद
-      </div>
-
-      <div id="clock">
-        भारत समय: --:--:--
-      </div>
-    </div>
+    🕙 सोमवार – शनिवार: सुबह 10 बजे से शाम 6 बजे तक
+    &nbsp; | &nbsp;
+    🔴 रविवार: बंद
+    &nbsp; | &nbsp;
+    🕐 <span id="liveClock">00:00:00 PM</span>
   </div>
 
 
-  <!-- ================= HEADER ================= -->
-
+  <!-- HEADER -->
   <header>
-
-    <nav class="nav">
+    <div class="navbar">
 
       <div class="logo">
-        ॐ साई डेंटल क्लिनिक
-        <small>Baheri, Darbhanga, Bihar</small>
+        ॐ साई <span>डेंटल क्लिनिक</span>
       </div>
 
-      <div class="nav-links">
+      <nav>
         <a href="#doctor">डॉक्टर</a>
         <a href="#services">सेवाएं</a>
-        <a href="#appointment">Appointment</a>
+
+        <a href="#" id="navAppointment">
+          📅 Appointment
+        </a>
+
         <a href="#contact">संपर्क</a>
-      </div>
+      </nav>
 
-    </nav>
-
+    </div>
   </header>
 
 
-  <!-- ================= WEBSITE BANNER ================= -->
+  <!-- HERO -->
+  <main>
 
-  <section class="website-banner">
+    <section class="hero">
 
-    <img
-      src="ॐ साई डेंटल क्लिनिक बैनर(1).png"
-      alt="ॐ साई डेंटल क्लिनिक"
-    >
-
-  </section>
-
-
-  <!-- ================= HERO ================= -->
-
-  <section class="hero">
-
-    <div class="hero-inner">
-
-      <div>
+      <div class="hero-content">
 
         <h1>
-          स्वस्थ दांत,<br>
-          खूबसूरत मुस्कान
+          स्वस्थ दांत,<br />
+          <span>खूबसूरत मुस्कान</span>
         </h1>
 
         <p>
-          ॐ साई डेंटल क्लिनिक में आपके दांतों और
-          ओरल हेल्थ की बेहतर देखभाल एवं उचित उपचार
-          किया जाता है।
+          ॐ साई डेंटल क्लिनिक में आपके दांतों और ओरल हेल्थ की
+          उचित देखभाल और उपचार किया जाता है।
         </p>
 
         <div class="hero-buttons">
 
-          <button
-            class="btn btn-white"
-            onclick="openAppointment()"
-          >
-            📅 Appointment लें
-          </button>
-
           <a
-            class="btn btn-call"
-            href="tel:9036943638"
+            href="#"
+            class="btn btn-appointment"
+            id="heroAppointment"
           >
-            📞 Call करें
+            📅 Appointment Book करें
           </a>
 
           <a
-            class="btn btn-whatsapp"
+            href="tel:9036943638"
+            class="btn btn-call"
+          >
+            📞 अभी कॉल करें
+          </a>
+
+          <a
             href="https://wa.me/919036943638"
             target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-whatsapp"
           >
             💬 WhatsApp
           </a>
 
+          <a
+            href="#contact"
+            class="btn btn-primary"
+          >
+            📍 संपर्क जानकारी
+          </a>
+
         </div>
 
       </div>
 
-    </div>
 
-  </section>
+      <!-- DOCTOR CARD -->
+      <div class="doctor-card" id="doctor">
 
-
-  <!-- ================= DOCTOR ================= -->
-
-  <section class="doctor-section" id="doctor">
-
-    <div class="doctor-card">
-
-      <div>
-
-        <img
-          class="doctor-image"
-          src="1798719102408.png"
-          alt="Dr. Arun Kumar"
-        >
-
-      </div>
-
-      <div>
+        <div class="doctor-photo">
+          <img
+            src="1798719102408.png"
+            alt="Dr. Arun Kumar"
+          />
+        </div>
 
         <h2>Dr. Arun Kumar</h2>
 
-        <h3>
+        <p>
+          B.D.S. (R.G.U.H.S.)
+        </p>
+
+        <p>
+          M.R.A.D.C. Bangalore
+        </p>
+
+        <p>
           Oral & Dental Surgeon
-        </h3>
-
-        <p>
-          <strong>Qualification:</strong>
-          B.D.S. (R.G.U.H.S.), M.R.A.D.C. Bangalore
-        </p>
-
-        <p>
-          <strong>Registration No.:</strong>
-          6706/A
-        </p>
-
-        <p>
-          दांतों एवं ओरल हेल्थ से जुड़ी समस्याओं के लिए
-          उचित चिकित्सकीय परामर्श एवं उपचार।
         </p>
 
       </div>
 
-    </div>
+    </section>
 
-  </section>
 
+    <!-- INFO STRIP -->
+    <div class="info-strip">
 
-  <!-- ================= INFO STRIP ================= -->
+      <div class="info-container">
 
-  <div class="info-strip">
-
-    <div class="info-box">
-
-      <h3>🕐 क्लिनिक टाइम</h3>
-
-      <p>
-        सोमवार – शनिवार<br>
-        10:00 AM – 6:00 PM
-      </p>
-
-      <p>रविवार: बंद</p>
-
-    </div>
-
-
-    <div class="info-box">
-
-      <h3>📍 स्थान</h3>
-
-      <p>
-        Baheri,<br>
-        Darbhanga, Bihar
-      </p>
-
-      <a
-        class="map-link"
-        href="https://www.google.com/maps/place/OM+SAI+DENTAL+CLINIC/@25.9986333,85.8678478,11z/data=!4m10!1m2!2m1!1z4KWQIOCkuOCkvuCkiCDgpKHgpYfgpILgpJ_gpLIg4KSV4KWN4KSy4KS_4KSo4KS_4KSVICBCYWhlcmksIERhcmJoYW5nYSwgQmloYXI!3m6!1s0x39ede900263c7c3f:0xf18a2c52aab53f08!8m2!3d25.9431486!4d86.0470667!15sCk3gpZAg4KS44KS-4KSIIOCkoeClh-CkguCkn-CksiDgpJXgpLLgpL_gpKjgpL_gpJUgIEJhaGVyaSwgRGFyYmhangaL?entry=ttu"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        📍 Google Maps पर रास्ता देखें
-      </a>
-
-    </div>
-
-
-    <div class="info-box">
-
-      <h3>📞 संपर्क</h3>
-
-      <p>
-        9036943638
-      </p>
-
-      <a
-        class="map-link"
-        href="tel:9036943638"
-      >
-        📞 अभी Call करें
-      </a>
-
-    </div>
-
-  </div>
-
-
-  <!-- ================= SERVICES ================= -->
-
-  <section class="section" id="services">
-
-    <div class="section-title">
-
-      <h2>हमारी सेवाएं</h2>
-
-      <p>
-        आपके दांतों की बेहतर देखभाल के लिए
-      </p>
-
-    </div>
-
-
-    <div class="services-grid">
-
-      <div class="service-card">
-
-        <div class="service-icon">🦷</div>
-
-        <h3>Dental Check-up</h3>
-
-        <p>
-          दांतों और मसूड़ों की जांच एवं
-          उचित चिकित्सकीय सलाह।
-        </p>
-
-      </div>
-
-
-      <div class="service-card">
-
-        <div class="service-icon">✨</div>
-
-        <h3>Dental Cleaning</h3>
-
-        <p>
-          दांतों की सफाई और ओरल हाइजीन
-          की उचित देखभाल।
-        </p>
-
-      </div>
-
-
-      <div class="service-card">
-
-        <div class="service-icon">🦷</div>
-
-        <h3>Dental Filling</h3>
-
-        <p>
-          दांतों में कैविटी एवं खराब हिस्से
-          के उपचार के लिए Filling।
-        </p>
-
-      </div>
-
-
-      <div class="service-card">
-
-        <div class="service-icon">😁</div>
-
-        <h3>Oral & Dental Care</h3>
-
-        <p>
-          दांतों और मसूड़ों की बेहतर
-          देखभाल एवं सलाह।
-        </p>
-
-      </div>
-
-
-      <div class="service-card">
-
-        <div class="service-icon">🏥</div>
-
-        <h3>Dental Treatment</h3>
-
-        <p>
-          विभिन्न दांतों से जुड़ी समस्याओं
-          का उचित उपचार।
-        </p>
-
-      </div>
-
-
-      <div class="service-card">
-
-        <div class="service-icon">👨‍⚕️</div>
-
-        <h3>Dental Consultation</h3>
-
-        <p>
-          डॉक्टर से व्यक्तिगत परामर्श एवं
-          उपचार की सलाह।
-        </p>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- ================= ABOUT ================= -->
-
-  <section class="section">
-
-    <div class="section-title">
-
-      <h2>हमारे बारे में</h2>
-
-    </div>
-
-    <div class="about-box">
-
-      <p>
-        <strong>ॐ साई डेंटल क्लिनिक</strong>
-        Baheri, Darbhanga में दांतों और
-        ओरल हेल्थ से जुड़ी समस्याओं के लिए
-        चिकित्सकीय परामर्श एवं उपचार प्रदान करता है।
-      </p>
-
-      <p>
-        हमारा उद्देश्य मरीजों को उचित जानकारी,
-        बेहतर देखभाल और आवश्यक दंत चिकित्सा
-        उपलब्ध कराना है।
-      </p>
-
-      <p>
-        किसी भी दांत संबंधी समस्या के लिए
-        डॉक्टर से परामर्श लेना उचित रहता है।
-      </p>
-
-    </div>
-
-  </section>
-
-
-  <!-- ================= APPOINTMENT ================= -->
-
-  <section
-    class="appointment-section"
-    id="appointment"
-  >
-
-    <div class="appointment-box">
-
-      <h2>📅 Appointment Book करें</h2>
-
-      <form id="appointmentForm">
-
-        <div class="form-group">
-
-          <label for="date">
-            Appointment Date
-          </label>
-
-          <input
-            type="date"
-            id="date"
-            required
-          >
-
+        <div class="info-box">
+          <h3>🕙 क्लिनिक समय</h3>
+          <p>सोमवार – शनिवार | 10 AM – 6 PM</p>
+          <p>रविवार – बंद</p>
         </div>
 
+        <div class="info-box">
+          <h3>📍 स्थान</h3>
 
-        <div class="form-group">
-
-          <label for="time">
-            Appointment Time
-          </label>
-
-          <select id="time" required>
-
-            <option value="">
-              समय चुनें
-            </option>
-
-            <option value="10:00 AM">
-              10:00 AM
-            </option>
-
-            <option value="11:00 AM">
-              11:00 AM
-            </option>
-
-            <option value="12:00 PM">
-              12:00 PM
-            </option>
-
-            <option value="2:00 PM">
-              2:00 PM
-            </option>
-
-            <option value="3:00 PM">
-              3:00 PM
-            </option>
-
-            <option value="4:00 PM">
-              4:00 PM
-            </option>
-
-            <option value="5:00 PM">
-              5:00 PM
-            </option>
-
-          </select>
-
-        </div>
-
-
-        <div class="form-group">
-
-          <label for="name">
-            Patient Name
-          </label>
-
-          <input
-            type="text"
-            id="name"
-            placeholder="अपना नाम लिखें"
-            required
-          >
-
-        </div>
-
-
-        <div class="form-group">
-
-          <label for="mobile">
-            Mobile Number
-          </label>
-
-          <input
-            type="tel"
-            id="mobile"
-            placeholder="10 अंकों का मोबाइल नंबर"
-            maxlength="10"
-            required
-          >
-
-        </div>
-
-
-        <button
-          type="submit"
-          class="submit-btn"
-        >
-          Appointment Confirm करें
-        </button>
-
-      </form>
-
-
-      <div
-        id="bookingResult"
-        class="booking-result"
-      ></div>
-
-    </div>
-
-  </section>
-
-
-  <!-- ================= CONTACT ================= -->
-
-  <section class="section" id="contact">
-
-    <div class="section-title">
-
-      <h2>संपर्क करें</h2>
-
-      <p>
-        Appointment या जानकारी के लिए संपर्क करें
-      </p>
-
-    </div>
-
-
-    <div class="contact-grid">
-
-
-      <div class="contact-card">
-
-        <h3>📞 फोन</h3>
-
-        <p>
-          <a href="tel:9036943638">
-            9036943638
-          </a>
-        </p>
-
-      </div>
-
-
-      <div class="contact-card">
-
-        <h3>💬 WhatsApp</h3>
-
-        <p>
+          <p>
+            Baheri, Darbhanga, Bihar
+          </p>
 
           <a
-            href="https://wa.me/919036943638"
+            class="map-link"
+            href="https://www.google.com/maps/place/OM+SAI+DENTAL+CLINIC/@25.9986333,85.8678478,11z/data=!4m10!1m2!2m1!1z4KWQIOCkuOCkvuCkiCDgpKHgpYfgpILgpJ_gpLIg4KSV4KWN4KSy4KS_4KSo4KS_4KSVICBCYWhlcmksIERhcmJoYW5nYSwgQmloYXI!3m6!1s0x39ede900263c7c3f:0xf18a2c52aab53f08!8m2!3d25.9431486!4d86.0470667!15sCk3gpZAg4KS44KS-4KSIIOCkoeClh-CkguCkn-CksiDgpJXgpY3gpLLgpL_gpKjgpL_gpJUgIEJhaGVyaSwgRGFyYmhhbmdhLCBCaWhhcpIBBmRvY3RvcuABAA!16s%2Fg%2F11yxqbn6sy!5m2!1e4!1e2?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
             target="_blank"
+            rel="noopener noreferrer"
           >
-            WhatsApp पर संपर्क करें
+            📍 Google Maps पर रास्ता देखें
           </a>
 
-        </p>
+        </div>
+
+        <div class="info-box">
+          <h3>📞 संपर्क</h3>
+          <p>9036943638</p>
+        </div>
 
       </div>
-
-
-      <div class="contact-card">
-
-        <h3>📍 पता</h3>
-
-        <p>
-          ॐ साई डेंटल क्लिनिक<br>
-          Baheri, Darbhanga, Bihar
-        </p>
-
-        <a
-          class="contact-map-link"
-          href="https://www.google.com/maps/place/OM+SAI+DENTAL+CLINIC/@25.9986333,85.8678478,11z/data=!4m10!1m2!2m1!1z4KWQIOCkuOCkvuCkiCDgpKHgpYfgpILgpJ_gpLIg4KSV4KWN4KSy4KS_4KSo4KS_4KSVICBCYWhlcmksIERhcmJoYW5nYSwgQmloYXI!3m6!1s0x39ede900263c7c3f:0xf18a2c52aab53f08!8m2!3d25.9431486!4d86.0470667!15sCk3gpZAg4KS44KS-4KSIIOCkoeClh-CkguCkn-CksiDgpJXgpLLgpL_gpKjgpL_gpJUgIEJhaGVyaSwgRGFyYmhangaL?entry=ttu"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          📍 Google Maps पर रास्ता देखें
-        </a>
-
-      </div>
-
 
     </div>
 
-  </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
+
+      <div class="section-title">
+        <h2>हमारी सेवाएं</h2>
+        <p>आपके दांतों की बेहतर देखभाल के लिए</p>
+      </div>
+
+      <div class="services-grid">
+
+        <div class="service-card">
+          <div class="service-icon">🦷</div>
+          <h3>Dental Check-up</h3>
+          <p>
+            दांतों और मसूड़ों की सामान्य जांच।
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">✨</div>
+          <h3>Cleaning</h3>
+          <p>
+            दांतों की सफाई और ओरल हाइजीन।
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🦷</div>
+          <h3>Dental Filling</h3>
+          <p>
+            कैविटी और खराब दांतों की फिलिंग।
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">😁</div>
+          <h3>Oral & Dental Care</h3>
+          <p>
+            दांतों और मुंह की बेहतर देखभाल।
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🏥</div>
+          <h3>Dental Treatment</h3>
+          <p>
+            विभिन्न प्रकार के दांतों के उपचार।
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">👨‍⚕️</div>
+          <h3>Dental Consultation</h3>
+          <p>
+            दांतों से जुड़ी समस्याओं के लिए परामर्श।
+          </p>
+        </div>
+
+      </div>
+
+    </section>
 
 
-  <!-- ================= FOOTER ================= -->
+    <!-- ABOUT DOCTOR -->
+    <section class="section">
 
+      <div class="section-title">
+        <h2>डॉक्टर के बारे में</h2>
+      </div>
+
+      <div class="about-box">
+
+        <h2>Dr. Arun Kumar</h2>
+
+        <div class="qualification">
+          B.D.S. (R.G.U.H.S.) | M.R.A.D.C. Bangalore
+        </div>
+
+        <p>
+          Oral & Dental Surgeon
+        </p>
+
+        <p>
+          Registration No. 6706/A
+        </p>
+
+        <p>
+          ॐ साई डेंटल क्लिनिक, Baheri, Darbhanga
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- APPOINTMENT POPUP -->
+
+    <div
+      class="appointment-modal"
+      id="appointmentModal"
+    >
+
+      <div class="appointment-container">
+
+        <div class="appointment-card">
+
+          <button
+            type="button"
+            class="appointment-close"
+            id="closeAppointment"
+          >
+            ×
+          </button>
+
+
+          <div class="section-title">
+
+            <h2>📅 Appointment Book करें</h2>
+
+            <p>
+              अपनी सुविधानुसार तारीख और समय चुनें
+            </p>
+
+          </div>
+
+
+          <form id="appointmentForm">
+
+            <label for="appointmentDate">
+              📅 तारीख चुनें
+            </label>
+
+            <input
+              type="date"
+              id="appointmentDate"
+              required
+            />
+
+
+            <div
+              id="closedMessage"
+              class="closed-message"
+            >
+              🔴 रविवार को क्लिनिक बंद रहता है।
+              कृपया सोमवार से शनिवार के बीच की तारीख चुनें।
+            </div>
+
+
+            <div class="time-title">
+              🕙 समय चुनें
+            </div>
+
+            <div class="time-slots">
+
+              <div
+                class="time-slot"
+                data-time="10:00 AM"
+              >
+                10:00 AM
+              </div>
+
+              <div
+                class="time-slot"
+                data-time="11:00 AM"
+              >
+                11:00 AM
+              </div>
+
+              <div
+                class="time-slot"
+                data-time="12:00 PM"
+              >
+                12:00 PM
+              </div>
+
+              <div
+                class="time-slot"
+                data-time="2:00 PM"
+              >
+                2:00 PM
+              </div>
+
+              <div
+                class="time-slot"
+                data-time="3:00 PM"
+              >
+                3:00 PM
+              </div>
+
+              <div
+                class="time-slot"
+                data-time="4:00 PM"
+              >
+                4:00 PM
+              </div>
+
+              <div
+                class="time-slot"
+                data-time="5:00 PM"
+              >
+                5:00 PM
+              </div>
+
+            </div>
+
+
+            <input
+              type="hidden"
+              id="selectedTime"
+            />
+
+
+            <label for="patientName">
+              👤 मरीज का नाम
+            </label>
+
+            <input
+              type="text"
+              id="patientName"
+              placeholder="अपना नाम लिखें"
+              required
+            />
+
+
+            <label for="patientMobile">
+              📱 मोबाइल नंबर
+            </label>
+
+            <input
+              type="tel"
+              id="patientMobile"
+              placeholder="10 अंकों का मोबाइल नंबर"
+              maxlength="10"
+              pattern="[0-9]{10}"
+              required
+            />
+
+
+            <button
+              type="submit"
+              class="appointment-submit"
+            >
+              ✅ Appointment Confirm करें
+            </button>
+
+          </form>
+
+
+          <div
+            id="bookingSuccess"
+            class="booking-success"
+          >
+
+            <div class="success-icon">
+              ✅
+            </div>
+
+            <h3>
+              Appointment Request तैयार है
+            </h3>
+
+            <div
+              id="bookingDetails"
+              class="booking-details"
+            ></div>
+
+            <a
+              id="whatsappBooking"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="whatsapp-booking"
+            >
+              💬 WhatsApp पर भेजें
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- CONTACT -->
+    <section
+      class="section contact-section"
+      id="contact"
+    >
+
+      <div class="section-title">
+
+        <h2>संपर्क करें</h2>
+
+        <p>
+          अपॉइंटमेंट या जानकारी के लिए संपर्क करें
+        </p>
+
+      </div>
+
+
+      <div class="contact-grid">
+
+        <div class="contact-card">
+
+          <div class="icon">
+            📍
+          </div>
+
+          <h3>क्लिनिक का पता</h3>
+
+          <p>
+            ॐ साई डेंटल क्लिनिक
+          </p>
+
+          <p>
+            Baheri, Darbhanga, Bihar
+          </p>
+
+          <a
+            class="contact-map-link"
+            href="https://www.google.com/maps/place/OM+SAI+DENTAL+CLINIC/@25.9986333,85.8678478,11z/data=!4m10!1m2!2m1!1z4KWQIOCkuOCkvuCkiCDgpKHgpYfgpILgpJ_gpLIg4KSV4KWN4KSy4KS_4KSo4KS_4KSVICBCYWhlcmksIERhcmJoYW5nYSwgQmloYXI!3m6!1s0x39ede900263c7c3f:0xf18a2c52aab53f08!8m2!3d25.9431486!4d86.0470667!15sCk3gpZAg4KS44KS-4KSIIOCkoeClh-CkguCkn-CksiDgpJXgpY3gpLLgpL_gpKjgpL_gpJUgIEJhaGVyaSwgRGFyYmhhbmdhLCBCaWhhcpIBBmRvY3RvcuABAA!16s%2Fg%2F11yxqbn6sy!5m2!1e4!1e2?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            📍 Google Maps पर रास्ता देखें
+          </a>
+
+        </div>
+
+
+        <div class="contact-card">
+
+          <div class="icon">
+            🕙
+          </div>
+
+          <h3>क्लिनिक समय</h3>
+
+          <p>
+            सोमवार – शनिवार
+          </p>
+
+          <p>
+            सुबह 10 बजे – शाम 6 बजे
+          </p>
+
+          <p>
+            🔴 रविवार बंद
+          </p>
+
+        </div>
+
+
+        <div class="contact-card">
+
+          <div class="icon">
+            📞
+          </div>
+
+          <h3>फोन नंबर</h3>
+
+          <p>
+            <a href="tel:9036943638">
+              9036943638
+            </a>
+          </p>
+
+          <p style="margin-top:10px;">
+            <a
+              href="https://wa.me/919036943638"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp करें
+            </a>
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
   <footer>
 
     <p>
@@ -1110,29 +1199,28 @@
   </footer>
 
 
-  <!-- ================= JAVASCRIPT ================= -->
-
   <script>
 
-    /* ===== LIVE CLOCK ===== */
+    /* =========================
+       LIVE CLOCK
+    ========================= */
 
     function updateClock() {
 
       const now = new Date();
 
-      const time = new Intl.DateTimeFormat(
+      const time = now.toLocaleTimeString(
         "en-IN",
         {
-          timeZone: "Asia/Kolkata",
           hour: "2-digit",
           minute: "2-digit",
           second: "2-digit",
-          hour12: true
+          hour12: true,
+          timeZone: "Asia/Kolkata"
         }
-      ).format(now);
+      );
 
-      document.getElementById("clock").textContent =
-        "भारत समय: " + time;
+      document.getElementById("liveClock").textContent = time;
     }
 
     updateClock();
@@ -1140,129 +1228,424 @@
     setInterval(updateClock, 1000);
 
 
-    /* ===== APPOINTMENT DATE ===== */
+    /* =========================
+       APPOINTMENT POPUP
+    ========================= */
+
+    const appointmentModal =
+      document.getElementById("appointmentModal");
+
+    const heroAppointment =
+      document.getElementById("heroAppointment");
+
+    const navAppointment =
+      document.getElementById("navAppointment");
+
+    const closeAppointment =
+      document.getElementById("closeAppointment");
+
+
+    function openAppointment(event) {
+
+      event.preventDefault();
+
+      appointmentModal.classList.add("show");
+
+      document.body.style.overflow = "hidden";
+    }
+
+
+    function closeAppointmentModal() {
+
+      appointmentModal.classList.remove("show");
+
+      document.body.style.overflow = "auto";
+    }
+
+
+    heroAppointment.addEventListener(
+      "click",
+      openAppointment
+    );
+
+    navAppointment.addEventListener(
+      "click",
+      openAppointment
+    );
+
+    closeAppointment.addEventListener(
+      "click",
+      closeAppointmentModal
+    );
+
+
+    appointmentModal.addEventListener(
+      "click",
+      function(event) {
+
+        if (
+          event.target === appointmentModal
+        ) {
+
+          closeAppointmentModal();
+
+        }
+
+      }
+    );
+
+
+    document.addEventListener(
+      "keydown",
+      function(event) {
+
+        if (
+          event.key === "Escape"
+        ) {
+
+          closeAppointmentModal();
+
+        }
+
+      }
+    );
+
+
+    /* =========================
+       APPOINTMENT SYSTEM
+    ========================= */
 
     const dateInput =
-      document.getElementById("date");
+      document.getElementById(
+        "appointmentDate"
+      );
 
-    const today =
-      new Date();
+    const timeSlots =
+      document.querySelectorAll(
+        ".time-slot"
+      );
 
-    const year =
-      today.getFullYear();
+    const selectedTimeInput =
+      document.getElementById(
+        "selectedTime"
+      );
 
-    const month =
-      String(today.getMonth() + 1).padStart(2, "0");
+    const closedMessage =
+      document.getElementById(
+        "closedMessage"
+      );
 
-    const day =
-      String(today.getDate()).padStart(2, "0");
+    const appointmentForm =
+      document.getElementById(
+        "appointmentForm"
+      );
 
-    dateInput.min =
-      `${year}-${month}-${day}`;
+    const bookingSuccess =
+      document.getElementById(
+        "bookingSuccess"
+      );
 
+    const bookingDetails =
+      document.getElementById(
+        "bookingDetails"
+      );
 
-    /* ===== APPOINTMENT FORM ===== */
-
-    document
-      .getElementById("appointmentForm")
-      .addEventListener(
-        "submit",
-        function(event) {
-
-          event.preventDefault();
-
-
-          const date =
-            document.getElementById("date").value;
-
-          const time =
-            document.getElementById("time").value;
-
-          const name =
-            document.getElementById("name").value.trim();
-
-          const mobile =
-            document.getElementById("mobile").value.trim();
+    const whatsappBooking =
+      document.getElementById(
+        "whatsappBooking"
+      );
 
 
-          if (!/^[0-9]{10}$/.test(mobile)) {
+    /* TODAY DATE */
 
-            alert(
-              "कृपया सही 10 अंकों का मोबाइल नंबर डालें।"
+    const today = new Date();
+
+    const localToday =
+      new Date(
+        today.getTime() -
+        today.getTimezoneOffset() * 60000
+      )
+      .toISOString()
+      .split("T")[0];
+
+    dateInput.min = localToday;
+
+
+    /* CHECK SUNDAY */
+
+    function checkSunday() {
+
+      if (!dateInput.value) {
+
+        closedMessage.style.display =
+          "none";
+
+        timeSlots.forEach(
+          slot => {
+
+            slot.classList.remove(
+              "disabled"
             );
 
-            return;
           }
+        );
+
+        return;
+      }
 
 
-          const selectedDate =
-            new Date(date + "T00:00:00");
+      const selectedDate =
+        new Date(
+          dateInput.value +
+          "T00:00:00"
+        );
 
-          const dayOfWeek =
-            selectedDate.getDay();
+      const day =
+        selectedDate.getDay();
 
 
-          if (dayOfWeek === 0) {
+      if (day === 0) {
 
-            alert(
-              "रविवार को क्लिनिक बंद रहता है। कृपया दूसरा दिन चुनें।"
+        closedMessage.style.display =
+          "block";
+
+        timeSlots.forEach(
+          slot => {
+
+            slot.classList.add(
+              "disabled"
             );
 
-            return;
+            slot.classList.remove(
+              "selected"
+            );
+
           }
+        );
+
+        selectedTimeInput.value = "";
+
+      }
+
+      else {
+
+        closedMessage.style.display =
+          "none";
+
+        timeSlots.forEach(
+          slot => {
+
+            slot.classList.remove(
+              "disabled"
+            );
+
+          }
+        );
+
+      }
+
+    }
 
 
-          const formattedDate =
-            selectedDate.toLocaleDateString(
-              "en-IN",
-              {
-                day: "2-digit",
-                month: "2-digit",
-                year: "numeric"
+    /* DATE CHANGE */
+
+    dateInput.addEventListener(
+      "change",
+      function() {
+
+        selectedTimeInput.value =
+          "";
+
+        timeSlots.forEach(
+          slot => {
+
+            slot.classList.remove(
+              "selected"
+            );
+
+          }
+        );
+
+        checkSunday();
+
+      }
+    );
+
+
+    /* TIME SLOT */
+
+    timeSlots.forEach(
+      slot => {
+
+        slot.addEventListener(
+          "click",
+          function() {
+
+            if (
+              slot.classList.contains(
+                "disabled"
+              )
+            ) {
+
+              return;
+
+            }
+
+
+            timeSlots.forEach(
+              item => {
+
+                item.classList.remove(
+                  "selected"
+                );
+
               }
             );
 
 
-          const message =
-            `नमस्ते, मुझे ॐ साई डेंटल क्लिनिक में Appointment चाहिए।
-
-Patient Name: ${name}
-Mobile: ${mobile}
-Date: ${formattedDate}
-Time: ${time}`;
+            slot.classList.add(
+              "selected"
+            );
 
 
-          const whatsappURL =
-            "https://wa.me/919036943638?text=" +
-            encodeURIComponent(message);
+            selectedTimeInput.value =
+              slot.dataset.time;
+
+          }
+        );
+
+      }
+    );
 
 
-          const result =
-            document.getElementById("bookingResult");
+    /* FORM SUBMIT */
+
+    appointmentForm.addEventListener(
+      "submit",
+      function(event) {
+
+        event.preventDefault();
 
 
-          result.style.display = "block";
+        const date =
+          dateInput.value;
+
+        const time =
+          selectedTimeInput.value;
+
+        const name =
+          document.getElementById(
+            "patientName"
+          ).value.trim();
+
+        const mobile =
+          document.getElementById(
+            "patientMobile"
+          ).value.trim();
 
 
-          result.innerHTML = `
-            <strong>Appointment Request तैयार है।</strong><br><br>
+        if (!date) {
 
-            👤 नाम: ${name}<br>
-            📞 मोबाइल: ${mobile}<br>
-            📅 तारीख: ${formattedDate}<br>
-            🕐 समय: ${time}<br><br>
+          alert(
+            "कृपया Appointment की तारीख चुनें।"
+          );
 
-            <a
-              href="${whatsappURL}"
-              target="_blank"
-              class="btn btn-whatsapp"
-            >
-              💬 WhatsApp पर भेजें
-            </a>
-          `;
+          return;
 
         }
-      );
+
+
+        const selectedDate =
+          new Date(
+            date +
+            "T00:00:00"
+          );
+
+
+        if (
+          selectedDate.getDay() === 0
+        ) {
+
+          alert(
+            "रविवार को क्लिनिक बंद रहता है। कृपया दूसरी तारीख चुनें।"
+          );
+
+          return;
+
+        }
+
+
+        if (!time) {
+
+          alert(
+            "कृपया Appointment का समय चुनें।"
+          );
+
+          return;
+
+        }
+
+
+        if (
+          !/^[0-9]{10}$/.test(
+            mobile
+          )
+        ) {
+
+          alert(
+            "कृपया सही 10 अंकों का मोबाइल नंबर डालें।"
+          );
+
+          return;
+
+        }
+
+
+        const formattedDate =
+          selectedDate.toLocaleDateString(
+            "hi-IN",
+            {
+              day: "numeric",
+              month: "long",
+              year: "numeric"
+            }
+          );
+
+
+        bookingDetails.innerHTML = `
+          <strong>मरीज:</strong> ${name}<br>
+          <strong>मोबाइल:</strong> ${mobile}<br>
+          <strong>तारीख:</strong> ${formattedDate}<br>
+          <strong>समय:</strong> ${time}<br>
+          <strong>क्लिनिक:</strong> ॐ साई डेंटल क्लिनिक
+        `;
+
+
+        const message =
+          `नमस्ते ॐ साई डेंटल क्लिनिक,%0A%0A` +
+          `मुझे Appointment बुक करना है।%0A%0A` +
+          `मरीज का नाम: ${name}%0A` +
+          `मोबाइल नंबर: ${mobile}%0A` +
+          `तारीख: ${formattedDate}%0A` +
+          `समय: ${time}%0A%0A` +
+          `धन्यवाद।`;
+
+
+        whatsappBooking.href =
+          `https://wa.me/919036943638?text=${message}`;
+
+
+        bookingSuccess.style.display =
+          "block";
+
+
+        bookingSuccess.scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+
+      }
+    );
 
   </script>
 
