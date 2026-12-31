@@ -42,12 +42,6 @@ img{
   display:block;
 }
 
-.container{
-  width:92%;
-  max-width:1150px;
-  margin:auto;
-}
-
 
 /* =========================
    TOPBAR
@@ -129,43 +123,106 @@ nav a:hover{
 ========================= */
 
 .hero{
-  position:relative;
   max-width:1150px;
   margin:22px auto 0;
-  padding:60px 55px;
-  display:grid;
-  grid-template-columns:1.25fr .75fr;
+  padding:45px 45px 50px;
+  display:flex;
+  flex-direction:column;
   align-items:center;
-  gap:45px;
-  overflow:hidden;
+  text-align:center;
+  gap:24px;
   border-radius:28px;
   background:
     radial-gradient(circle at 90% 10%, rgba(47,191,220,.18), transparent 32%),
     linear-gradient(135deg,#ffffff,#eef9fc);
   border:1px solid rgba(8,137,175,.12);
   box-shadow:0 15px 40px rgba(19,74,100,.10);
+  position:relative;
+  overflow:hidden;
 }
 
 .hero::before{
   content:"";
   position:absolute;
-  width:260px;
-  height:260px;
-  right:-120px;
-  top:-120px;
+  width:280px;
+  height:280px;
+  right:-130px;
+  top:-130px;
   border-radius:50%;
   background:rgba(28,175,208,.08);
 }
 
+
+/* =========================
+   DOCTOR PROFILE FIRST
+========================= */
+
+.doctor-card{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:430px;
+  text-align:center;
+  background:white;
+  padding:25px 25px 22px;
+  border-radius:22px;
+  border:1px solid #d9edf3;
+  box-shadow:0 15px 35px rgba(21,79,102,.12);
+}
+
+.doctor-card::before{
+  content:"ORAL & DENTAL SURGEON";
+  display:inline-block;
+  margin-bottom:15px;
+  padding:6px 12px;
+  border-radius:20px;
+  background:#eef9fc;
+  color:#087fa8;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.4px;
+}
+
+.doctor-photo{
+  width:205px;
+  height:205px;
+  margin:auto;
+  object-fit:cover;
+  object-position:center;
+  border-radius:50%;
+  border:7px solid #e5f6fa;
+  box-shadow:0 8px 22px rgba(0,0,0,.10);
+}
+
+.doctor-card h2{
+  margin-top:17px;
+  color:#073b5c;
+  font-size:25px;
+}
+
+.doctor-card p{
+  margin-top:6px;
+  color:#607987;
+  font-size:14px;
+  line-height:1.5;
+}
+
+
+/* =========================
+   HERO CONTENT
+========================= */
+
 .hero-content{
   position:relative;
   z-index:1;
+  width:100%;
+  max-width:760px;
 }
 
 .hero-badge{
   display:inline-block;
-  padding:8px 14px;
-  margin-bottom:18px;
+  padding:7px 14px;
+  margin-bottom:13px;
   border-radius:30px;
   background:#e5f7fb;
   color:#087b9f;
@@ -174,32 +231,37 @@ nav a:hover{
 }
 
 .hero h1{
-  font-size:45px;
-  line-height:1.15;
+  font-size:39px;
+  line-height:1.18;
   color:#073b5c;
-  margin-bottom:18px;
+  margin-bottom:13px;
 }
 
 .hero p{
-  font-size:17px;
+  font-size:16px;
   line-height:1.7;
   color:#567080;
-  margin-bottom:25px;
-  max-width:650px;
+  margin-bottom:20px;
 }
 
+
+/* =========================
+   BUTTONS
+========================= */
+
 .hero-buttons{
-  display:flex;
-  flex-wrap:wrap;
+  width:100%;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
   gap:10px;
 }
 
 .btn{
-  display:inline-flex;
+  display:flex;
   align-items:center;
   justify-content:center;
-  min-height:44px;
-  padding:11px 17px;
+  min-height:46px;
+  padding:11px 10px;
   border-radius:9px;
   font-size:14px;
   font-weight:700;
@@ -234,11 +296,17 @@ nav a:hover{
   background:white;
 }
 
+
+/* =========================
+   HERO TRUST
+========================= */
+
 .hero-trust{
   display:flex;
-  gap:20px;
-  margin-top:25px;
-  padding-top:18px;
+  justify-content:center;
+  gap:25px;
+  margin-top:20px;
+  padding-top:17px;
   border-top:1px solid #dcecf1;
 }
 
@@ -252,59 +320,6 @@ nav a:hover{
   color:#164961;
   font-size:15px;
   margin-bottom:2px;
-}
-
-
-/* =========================
-   DOCTOR CARD
-========================= */
-
-.doctor-card{
-  position:relative;
-  z-index:1;
-  text-align:center;
-  background:white;
-  padding:28px 22px;
-  border-radius:22px;
-  border:1px solid #d9edf3;
-  box-shadow:0 15px 35px rgba(21,79,102,.12);
-}
-
-.doctor-card::before{
-  content:"ORAL & DENTAL SURGEON";
-  display:inline-block;
-  margin-bottom:16px;
-  padding:6px 12px;
-  border-radius:20px;
-  background:#eef9fc;
-  color:#087fa8;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:.4px;
-}
-
-.doctor-photo{
-  width:205px;
-  height:205px;
-  margin:auto;
-  object-fit:cover;
-  object-position:center;
-  border-radius:50%;
-  border:7px solid #e5f6fa;
-  box-shadow:0 8px 22px rgba(0,0,0,.10);
-}
-
-.doctor-card h2{
-  margin-top:18px;
-  color:#073b5c;
-  font-size:25px;
-}
-
-.doctor-card p{
-  margin-top:6px;
-  color:#607987;
-  font-size:14px;
-  line-height:1.5;
 }
 
 
@@ -632,16 +647,22 @@ footer strong{
 
 
 /* =========================
-   MOBILE POLISH
+   MOBILE
 ========================= */
 
-@media (max-width:800px){
+@media(max-width:800px){
 
-  body{
-    overflow-x:hidden;
+  .topbar-inner{
+    flex-direction:column;
+    gap:3px;
+    text-align:center;
   }
 
-  /* HEADER */
+  #liveClock{
+    min-width:70px;
+    text-align:center;
+  }
+
 
   .navbar{
     padding:12px 15px;
@@ -672,86 +693,19 @@ footer strong{
   /* HERO */
 
   .hero{
-    grid-template-columns:1fr;
-    margin:12px 10px 0;
-    padding:38px 18px 30px;
-    gap:30px;
+    margin:10px 8px 0;
+    padding:30px 15px 28px;
+    gap:20px;
     border-radius:20px;
   }
 
-  .hero::before{
-    width:160px;
-    height:160px;
-    right:-80px;
-    top:-70px;
-  }
 
-  .hero-content{
-    text-align:center;
-  }
-
-  .hero-badge{
-    font-size:12px;
-    padding:6px 11px;
-    margin-bottom:15px;
-  }
-
-  .hero h1{
-    font-size:32px;
-    line-height:1.2;
-    margin-bottom:15px;
-  }
-
-  .hero p{
-    font-size:15px;
-    line-height:1.65;
-    margin-bottom:22px;
-  }
-
-
-  /* HERO BUTTONS */
-
-  .hero-buttons{
-    width:100%;
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:9px;
-  }
-
-  .hero-buttons .btn{
-    width:100%;
-    padding:12px 8px;
-    font-size:13px;
-    border-radius:9px;
-  }
-
-
-  /* HERO TRUST */
-
-  .hero-trust{
-    justify-content:center;
-    flex-direction:column;
-    align-items:center;
-    gap:8px;
-    margin-top:21px;
-    padding-top:17px;
-  }
-
-  .hero-trust-item{
-    font-size:12px;
-    text-align:center;
-  }
-
-  .hero-trust-item strong{
-    font-size:15px;
-  }
-
-
-  /* DOCTOR CARD */
+  /* PHOTO FIRST */
 
   .doctor-card{
     width:100%;
-    padding:22px 18px;
+    max-width:380px;
+    padding:20px 16px 18px;
     border-radius:18px;
   }
 
@@ -769,24 +723,83 @@ footer strong{
 
   .doctor-card h2{
     font-size:22px;
-    margin-top:15px;
+    margin-top:14px;
   }
 
   .doctor-card p{
+    font-size:13px;
+  }
+
+
+  /* CONTENT AFTER PROFILE */
+
+  .hero-content{
+    width:100%;
+    max-width:600px;
+  }
+
+  .hero-badge{
+    font-size:12px;
+    padding:6px 11px;
+    margin-bottom:13px;
+  }
+
+  .hero h1{
+    font-size:30px;
+    line-height:1.2;
+    margin-bottom:13px;
+  }
+
+  .hero p{
+    font-size:14px;
+    line-height:1.65;
+    margin-bottom:20px;
+  }
+
+
+  /* BUTTONS */
+
+  .hero-buttons{
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+  }
+
+  .hero-buttons .btn{
+    width:100%;
+    padding:12px 6px;
+    font-size:13px;
+    border-radius:9px;
+  }
+
+
+  /* TRUST */
+
+  .hero-trust{
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    margin-top:20px;
+    padding-top:16px;
+  }
+
+  .hero-trust-item{
+    font-size:11px;
+    text-align:center;
+  }
+
+  .hero-trust-item strong{
     font-size:14px;
   }
 
 
-  /* INFO STRIP */
+  /* INFO */
 
   .info-container{
     grid-template-columns:1fr;
-    gap:0;
-    padding:0;
   }
 
   .info-box{
-    padding:18px 15px;
+    padding:17px 15px;
     border-bottom:1px solid rgba(255,255,255,.12);
   }
 
@@ -810,7 +823,7 @@ footer strong{
   /* SECTIONS */
 
   .section{
-    padding:50px 15px;
+    padding:48px 14px;
   }
 
   .section-title{
@@ -818,7 +831,7 @@ footer strong{
   }
 
   .section-title h2{
-    font-size:27px;
+    font-size:26px;
   }
 
   .section-title p{
@@ -906,7 +919,6 @@ footer strong{
     right:10px;
     width:36px;
     height:36px;
-    line-height:36px;
   }
 
   .appointment-card .section-title h2{
@@ -938,32 +950,23 @@ footer strong{
   }
 
 
-  /* FOOTER */
-
   footer{
     padding:22px 12px;
     font-size:13px;
   }
+
 }
 
 
-@media (max-width:500px){
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media(max-width:500px){
 
   .topbar{
     font-size:11px;
-    line-height:1.5;
     padding:8px 5px;
-  }
-
-  .topbar-inner{
-    flex-direction:column;
-    gap:3px;
-    text-align:center;
-  }
-
-  #liveClock{
-    min-width:70px;
-    text-align:center;
   }
 
   .logo{
@@ -980,38 +983,16 @@ footer strong{
   }
 
 
-  /* HERO */
-
   .hero{
-    margin:10px 8px 0;
-    padding:32px 15px 25px;
-    gap:25px;
-  }
-
-  .hero h1{
-    font-size:29px;
-  }
-
-  .hero p{
-    font-size:14px;
-  }
-
-  .hero-buttons{
-    grid-template-columns:1fr 1fr;
-    gap:8px;
-  }
-
-  .hero-buttons .btn{
-    font-size:12px;
-    padding:11px 5px;
-  }
-
-  .hero-trust-item{
-    font-size:11px;
+    margin:8px 6px 0;
+    padding:25px 12px 23px;
+    gap:18px;
   }
 
 
-  /* DOCTOR */
+  .doctor-card{
+    padding:18px 13px 17px;
+  }
 
   .doctor-photo{
     width:160px;
@@ -1023,7 +1004,30 @@ footer strong{
   }
 
 
-  /* SECTIONS */
+  .hero h1{
+    font-size:27px;
+  }
+
+  .hero p{
+    font-size:14px;
+  }
+
+
+  .hero-buttons{
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+  }
+
+  .hero-buttons .btn{
+    font-size:12px;
+    padding:11px 4px;
+  }
+
+
+  .hero-trust-item{
+    font-size:11px;
+  }
+
 
   .section{
     padding:45px 13px;
@@ -1034,8 +1038,6 @@ footer strong{
   }
 
 
-  /* APPOINTMENT */
-
   .appointment-card{
     padding-left:14px;
     padding-right:14px;
@@ -1045,21 +1047,17 @@ footer strong{
     font-size:22px;
   }
 
-
-  /* CONTACT */
-
-  .contact-card{
-    padding:20px 15px;
-  }
 }
 
 
-/* VERY SMALL PHONES */
+/* =========================
+   VERY SMALL PHONE
+========================= */
 
-@media (max-width:360px){
+@media(max-width:360px){
 
   .hero h1{
-    font-size:26px;
+    font-size:25px;
   }
 
   .hero-buttons{
@@ -1079,6 +1077,7 @@ footer strong{
   .time-slots{
     grid-template-columns:1fr 1fr;
   }
+
 }
 
 </style>
@@ -1088,9 +1087,7 @@ footer strong{
 <body>
 
 
-<!-- =========================
-     TOPBAR
-========================= -->
+<!-- TOPBAR -->
 
 <div class="topbar">
 
@@ -1109,9 +1106,7 @@ footer strong{
 </div>
 
 
-<!-- =========================
-     HEADER
-========================= -->
+<!-- HEADER -->
 
 <header>
 
@@ -1124,11 +1119,10 @@ footer strong{
     <nav>
 
       <a href="#doctor">डॉक्टर</a>
-
       <a href="#services">सेवाएं</a>
-
-      <a href="#appointment">Appointment</a>
-
+      <a href="#appointment" onclick="openAppointment();return false;">
+        Appointment
+      </a>
       <a href="#contact">संपर्क</a>
 
     </nav>
@@ -1140,9 +1134,45 @@ footer strong{
 
 <!-- =========================
      HERO
+     PHOTO + PROFILE FIRST
 ========================= -->
 
 <section class="hero" id="doctor">
+
+
+  <!-- DOCTOR PHOTO + PROFILE -->
+
+  <div class="doctor-card">
+
+    <div class="doctor-card-label">
+    </div>
+
+    <img
+      src="1798719102408.png"
+      alt="Dr. Arun Kumar"
+      class="doctor-photo">
+
+    <h2>
+      Dr. Arun Kumar
+    </h2>
+
+    <p>
+      B.D.S. (R.G.U.H.S.)<br>
+      M.R.A.D.C. Bangalore
+    </p>
+
+    <p>
+      Oral & Dental Surgeon
+    </p>
+
+    <p>
+      Registration No.: 6706/A
+    </p>
+
+  </div>
+
+
+  <!-- CONTENT + BUTTONS -->
 
   <div class="hero-content">
 
@@ -1157,23 +1187,25 @@ footer strong{
 
     <p>
       आपके दांतों और ओरल हेल्थ की बेहतर देखभाल के लिए
-      ॐ साई डेंटल क्लिनिक में अनुभवी डॉक्टर द्वारा
-      आधुनिक एवं भरोसेमंद डेंटल उपचार।
+      ॐ साई डेंटल क्लिनिक में योग्य डॉक्टर द्वारा
+      डेंटल जांच, परामर्श एवं उपचार की सुविधा।
     </p>
 
+
+    <!-- BUTTON ORDER -->
 
     <div class="hero-buttons">
 
       <button
         class="btn btn-primary"
         onclick="openAppointment()">
-        📅 Appointment लें
+        📅 Appointment
       </button>
 
       <a
         class="btn btn-call"
         href="tel:9036943638">
-        📞 Call करें
+        📞 Call
       </a>
 
       <a
@@ -1196,12 +1228,12 @@ footer strong{
 
       <div class="hero-trust-item">
         <strong>B.D.S. Qualified</strong>
-        Doctor
+        Qualified Doctor
       </div>
 
       <div class="hero-trust-item">
-        <strong>Dental Surgeon</strong>
-        Oral & Dental Care
+        <strong>Oral & Dental Surgeon</strong>
+        Dental Care
       </div>
 
       <div class="hero-trust-item">
@@ -1213,33 +1245,10 @@ footer strong{
 
   </div>
 
-
-  <div class="doctor-card">
-
-    <img
-      src="1798719102408.png"
-      alt="Dr. Arun Kumar"
-      class="doctor-photo">
-
-    <h2>Dr. Arun Kumar</h2>
-
-    <p>
-      B.D.S. (R.G.U.H.S.)<br>
-      M.R.A.D.C. Bangalore
-    </p>
-
-    <p>
-      Oral & Dental Surgeon
-    </p>
-
-  </div>
-
 </section>
 
 
-<!-- =========================
-     INFO STRIP
-========================= -->
+<!-- INFO STRIP -->
 
 <section class="info-strip">
 
@@ -1275,7 +1284,7 @@ footer strong{
 
       <p>
         <a
-          href="https://www.google.com/maps/place/OM+SAI+DENTAL+CLINIC/@25.9986333,85.8678478,11z/data=!4m10!1m2!2m1!1z4KWQIOCkuOCkvuCkiCDgpKHgpYfgpILgpJ_gpLIg4KSV4KWN4KSy4KS_4KSo4KS_4KSVICBCYWhlcmksIERhcmJoYW5nYSwgQmloYXI!3m6!1s0x39ede900263c7c3f:0xf18a2c52aab53f08!8m2!3d25.9431486!4d86.0470667!15sCk3gpZAg4KS44KS-4KSIIOCkoeClh-CkguCkn-CksiDgpJXgpLLgpL_gpKjgpL_gpJUgIEJhaGVyaSwgRGFyYmh||||aW5nYSwgQmloYXISIBBhaGVyaSwgRGFyYmhhbmdhLCBCaWhhcpIBBmRvY3RvcuABAA!16s%2Fg%2F11yxqbn6sy!5m2!1e4!1e2?entry=ttu"
+          href="https://www.google.com/maps/place/OM+SAI+DENTAL+CLINIC/@25.9986333,85.8678478,11z/data=!4m10!1m2!2m1!1z4KWQIOCkuOCkvuCkiCDgpKHgpYfgpILgpJ_gpLIg4KSV4KWN4KSy4KS_4KSo4KS_4KSVICBCYWhlcmksIERhcmJoYW5nYSwgQmloYXI!3m6!1s0x39ede900263c7c3f:0xf18a2c52aab53f08!8m2!3d25.9431486!4d86.0470667!15sCk3gpZAg4KS44KS-4KSIIOCkoeClh-CkguCkn-CksiDgpJXgpLLgpL_gpKjgpL_gpJUgIEJhaGVyaSwgRGFyYmh||||aW5nYSwgRGFyYmhhbmdhLCBCaWhhcpIBBmRvY3RvcuABAA!16s%2Fg%2F11yxqbn6sy!5m2!1e4!1e2?entry=ttu"
           target="_blank">
           Open Location
         </a>
@@ -1301,9 +1310,7 @@ footer strong{
 </section>
 
 
-<!-- =========================
-     SERVICES
-========================= -->
+<!-- SERVICES -->
 
 <section class="section" id="services">
 
@@ -1409,9 +1416,7 @@ footer strong{
 </section>
 
 
-<!-- =========================
-     ABOUT DOCTOR
-========================= -->
+<!-- ABOUT -->
 
 <section class="section">
 
@@ -1420,7 +1425,7 @@ footer strong{
     <h2>डॉक्टर के बारे में</h2>
 
     <p>
-      अनुभवी एवं योग्य डेंटल प्रोफेशनल
+      योग्य एवं प्रोफेशनल डेंटल केयर
     </p>
 
   </div>
@@ -1460,9 +1465,7 @@ footer strong{
 </section>
 
 
-<!-- =========================
-     CONTACT
-========================= -->
+<!-- CONTACT -->
 
 <section class="section contact-section" id="contact">
 
@@ -1542,9 +1545,7 @@ footer strong{
 </section>
 
 
-<!-- =========================
-     APPOINTMENT MODAL
-========================= -->
+<!-- APPOINTMENT MODAL -->
 
 <div
   class="appointment-modal"
@@ -1598,52 +1599,31 @@ footer strong{
 
         <div class="time-slots">
 
-          <button
-            type="button"
-            class="time-slot"
-            data-time="10:00 AM">
+          <button type="button" class="time-slot" data-time="10:00 AM">
             10 AM
           </button>
 
-          <button
-            type="button"
-            class="time-slot"
-            data-time="11:00 AM">
+          <button type="button" class="time-slot" data-time="11:00 AM">
             11 AM
           </button>
 
-          <button
-            type="button"
-            class="time-slot"
-            data-time="12:00 PM">
+          <button type="button" class="time-slot" data-time="12:00 PM">
             12 PM
           </button>
 
-          <button
-            type="button"
-            class="time-slot"
-            data-time="2:00 PM">
+          <button type="button" class="time-slot" data-time="2:00 PM">
             2 PM
           </button>
 
-          <button
-            type="button"
-            class="time-slot"
-            data-time="3:00 PM">
+          <button type="button" class="time-slot" data-time="3:00 PM">
             3 PM
           </button>
 
-          <button
-            type="button"
-            class="time-slot"
-            data-time="4:00 PM">
+          <button type="button" class="time-slot" data-time="4:00 PM">
             4 PM
           </button>
 
-          <button
-            type="button"
-            class="time-slot"
-            data-time="5:00 PM">
+          <button type="button" class="time-slot" data-time="5:00 PM">
             5 PM
           </button>
 
@@ -1697,9 +1677,7 @@ footer strong{
 </div>
 
 
-<!-- =========================
-     FOOTER
-========================= -->
+<!-- FOOTER -->
 
 <footer>
 
@@ -1713,10 +1691,6 @@ footer strong{
 
 </footer>
 
-
-<!-- =========================
-     JAVASCRIPT
-========================= -->
 
 <script>
 
@@ -1789,14 +1763,10 @@ function closeAppointment(){
 }
 
 
-/* CLOSE ON OUTSIDE CLICK */
-
 modal.addEventListener("click",function(e){
 
   if(e.target === modal){
-
     closeAppointment();
-
   }
 
 });
@@ -1848,6 +1818,7 @@ appointmentForm.addEventListener("submit",function(e){
   const date =
     appointmentDate.value;
 
+
   if(!date){
 
     alert("कृपया तारीख चुनें।");
@@ -1875,10 +1846,13 @@ appointmentForm.addEventListener("submit",function(e){
 
 
   const name =
-    document.getElementById("patientName").value.trim();
+    document.getElementById("patientName")
+    .value.trim();
+
 
   const mobile =
-    document.getElementById("patientMobile").value.trim();
+    document.getElementById("patientMobile")
+    .value.trim();
 
 
   if(!/^[0-9]{10}$/.test(mobile)){
@@ -1936,9 +1910,7 @@ appointmentForm.addEventListener("submit",function(e){
 document.addEventListener("keydown",function(e){
 
   if(e.key === "Escape"){
-
     closeAppointment();
-
   }
 
 });
